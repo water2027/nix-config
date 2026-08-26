@@ -15,6 +15,7 @@
     [
       wechat
       feishu
+      wemeet
 
       typst
       tinymist
