@@ -16,7 +16,7 @@
     ../../modules/home/program-settings/ssh.nix
     ../../modules/shell/zsh.nix
     ../../modules/desktop/hyprland/home.nix
-    ../../modules/desktop/xfce/home.nix
+    # ../../modules/desktop/xfce/home.nix
     ../../modules/home/program-settings/nixvim.nix
     ../../modules/themes/gtk/tokyo-night.nix
   ];
