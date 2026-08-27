@@ -127,7 +127,6 @@
 
   environment.systemPackages = with pkgs; [
     nil
-    mpv
     ffmpeg
   ];
 
