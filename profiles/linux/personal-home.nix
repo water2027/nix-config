@@ -12,7 +12,6 @@
     ../../modules/home/program-settings/emacs.nix
     ../../modules/home/program-settings/git.nix
     ../../modules/home/program-settings/kitty.nix
-    ../../modules/home/program-settings/mpv.nix
     ../../modules/home/program-settings/proxychains.nix
     ../../modules/home/program-settings/ssh.nix
     ../../modules/shell/zsh.nix
