@@ -20,12 +20,9 @@ let
   exec = command: "hl.dsp.exec_cmd(${toLua command})";
   pgrep = "${pkgs.procps}/bin/pgrep";
   pkill = "${pkgs.procps}/bin/pkill";
-  systemctl = "${pkgs.systemd}/bin/systemctl";
-  systemdRun = "${pkgs.systemd}/bin/systemd-run";
   wlogout = lib.getExe pkgs.wlogout;
   waybar = lib.getExe pkgs.waybar;
   waybarPattern = lib.escapeShellArg "(^|/)(waybar|\\.waybar-wrapped)( |$)";
-  linuxWallpaperEngine = lib.getExe pkgs.linux-wallpaperengine;
   togglePowerMenu = pkgs.writeShellScriptBin "toggle-power-menu" ''
     if ${pgrep} -x wlogout >/dev/null; then
       ${pkill} -x wlogout
@@ -39,26 +36,6 @@ let
       ${pkill} -TERM -f ${waybarPattern}
     else
       exec ${waybar}
-    fi
-  '';
-  toggleWallpaper = pkgs.writeShellScriptBin "toggle-wallpaper" ''
-    pattern='(^|/)linux-wallpaperengine( |$).*3248298131'
-
-    if ${systemctl} --user is-active --quiet linux-wallpaperengine.scope; then
-      exec ${systemctl} --user stop linux-wallpaperengine.scope
-    elif ${pgrep} -f "$pattern" >/dev/null; then
-      exec ${pkill} -TERM -f "$pattern"
-    else
-      ${systemctl} --user reset-failed linux-wallpaperengine.scope >/dev/null 2>&1 || true
-
-      exec ${systemdRun} \
-        --user \
-        --scope \
-        --collect \
-        --unit=linux-wallpaperengine \
-        --property=TimeoutStopSec=5s \
-        --property=SendSIGKILL=yes \
-        ${linuxWallpaperEngine} -r eDP-1 --scaling fill 3248298131
     fi
   '';
   workspace = number: bind "${mainMod} + ${number}" ''hl.dsp.focus({ workspace = "${number}" })'';
@@ -75,7 +52,6 @@ in
       (bind "${mainMod} + E" (exec "thunar"))
       (bind "${mainMod} + R" (exec "fuzzel"))
       (bind "${mainMod} + O" (exec (lib.getExe toggleWaybar)))
-      (bind "${mainMod} + P" (exec (lib.getExe toggleWallpaper)))
       (bind "${mainMod} + Escape" (exec (lib.getExe togglePowerMenu)))
 
       (bind "${mainMod} + SHIFT + h" ''hl.dsp.layout("colresize -0.05")'')

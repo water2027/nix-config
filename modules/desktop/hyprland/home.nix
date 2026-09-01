@@ -17,7 +17,6 @@ in
     playerctl
     slurp
     wl-clipboard
-    linux-wallpaperengine
   ];
 
   services.hypridle = {
@@ -57,6 +56,7 @@ in
     ./conf/misc.nix
 
     ../common/waybar/home.nix
+    ../common/awww/home.nix
     ../common/wayle/home.nix
     ../common/wlogout/home.nix
     ../common/fcitx/home.nix
