@@ -9,11 +9,12 @@
   # matching the behavior before 2026-08-12. All other dirs use English names.
   xdg.userDirs = {
     enable = true;
+    setSessionVariables = false;
     createDirectories = false;
 
     desktop = "$HOME/Desktop";
     download = "$HOME/Downloads";
-    documents = "$HOME";
+    documents = "$HOME/Documents";
     music = "$HOME/Music";
     pictures = "$HOME/Pictures";
     publicShare = "$HOME/Public";

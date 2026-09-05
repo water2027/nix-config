@@ -42,6 +42,15 @@
 
   wayland.windowManager.hyprland.enable = true;
 
+  services.tomat = {
+    enable = true;
+    settings.display.icons = {
+      play = "▶";
+      pause = "Ⅱ";
+      stop = "■";
+    };
+  };
+
   i18n.inputMethod.enable = true;
 
   my.git = {

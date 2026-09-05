@@ -25,18 +25,18 @@
     trusted-users = [
       username
     ]
-    ++ lib.optionals pkgs.stdenv.isLinux [ "@wheel" ]
-    ++ lib.optionals pkgs.stdenv.isDarwin [ "@admin" ];
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ "@wheel" ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ "@admin" ];
   };
 
   nix.gc = {
     automatic = true;
     options = "--delete-older-than 7d";
   }
-  // lib.optionalAttrs pkgs.stdenv.isLinux {
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
     dates = "weekly";
   }
-  // lib.optionalAttrs pkgs.stdenv.isDarwin {
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     interval = {
       Weekday = 0;
       Hour = 3;

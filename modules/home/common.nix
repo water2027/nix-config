@@ -6,7 +6,7 @@
 }:
 
 let
-  isDarwin = pkgs.stdenv.isDarwin;
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
   pnpmHome = if isDarwin then "$HOME/Library/pnpm" else "$HOME/.local/share/pnpm";
   fnmHome = if isDarwin then "$HOME/Library/Application Support/fnm" else "$HOME/.local/share/fnm";
 in
