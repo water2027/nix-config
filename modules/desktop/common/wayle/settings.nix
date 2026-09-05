@@ -13,6 +13,7 @@
         ];
         monitor = "*";
         right = [
+          "custom-tomat"
           "battery"
           "bluetooth"
           "network"
@@ -29,6 +30,33 @@
     font-mono = "Maple Mono NF CN";
   };
   modules = {
+    custom = [
+      {
+        id = "tomat";
+        command = "tomat status -o plain";
+        mode = "poll";
+        "interval-ms" = 1000;
+        "restart-policy" = "never";
+        "restart-interval-ms" = 1000;
+        format = "{{ output }}";
+        "hide-if-empty" = false;
+        "icon-name" = "";
+        "icon-show" = false;
+        "icon-color" = "auto";
+        "icon-bg-color" = "auto";
+        "label-show" = true;
+        "label-color" = "auto";
+        "label-max-length" = 0;
+        "button-bg-color" = "bg-surface-elevated";
+        "border-show" = false;
+        "border-color" = "auto";
+        "left-click" = "tomat toggle";
+        "right-click" = "tomat skip";
+        "middle-click" = "tomat stop";
+        "scroll-up" = "";
+        "scroll-down" = "";
+      }
+    ];
     dashboard = {
       dropdown-logout-command = "${pkill} -TERM -f '${hyprlandBin}/Hyprland'";
     };
