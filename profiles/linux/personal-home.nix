@@ -157,6 +157,8 @@
       google-chrome
       firefox
 
+      koodo-reader
+
       translate-shell
 
       codex
