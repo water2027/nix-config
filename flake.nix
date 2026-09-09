@@ -77,11 +77,12 @@
           system = system;
           pkgs = mkPkgs system;
           specialArgs = {
-            inherit inputs;
+            inherit inputs system;
             username = username;
             hostname = hostname;
           };
           modules = [
+            ./modules/platforms/nixos.nix
             ./machines/${hostname}/configuration.nix
           ];
         };
@@ -95,11 +96,12 @@
           system = system;
           pkgs = mkPkgs system;
           specialArgs = {
-            inherit inputs;
+            inherit inputs system;
             username = username;
             hostname = hostname;
           };
           modules = [
+            ./modules/platforms/darwin.nix
             ./machines/${hostname}/configuration.nix
           ];
         };

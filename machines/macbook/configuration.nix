@@ -1,20 +1,8 @@
+{ username, ... }:
 {
-  username,
-  hostname,
-  ...
-}:
+  imports = [ ../../profiles/personal-darwin.nix ];
 
-{
-  imports = [
-    ../../profiles/darwin/personal-system.nix
-  ];
-
-  home-manager.users.${username}.imports = [
-    ../../profiles/darwin/personal-home.nix
-    ./home.nix
-  ];
-
-  networking.hostName = hostname;
-
+  # Override profile selections here, e.g. my.editors.vscode.enable = false;
+  home-manager.users.${username}.home.stateVersion = "25.11";
   system.stateVersion = 4;
 }

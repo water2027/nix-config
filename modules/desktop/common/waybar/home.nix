@@ -1,13 +1,15 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   programs.waybar = {
     settings = {
       mainBar = {
-        output = [
-          "eDP-1"
-          "Virtual-1"
-        ];
+        output = lib.mkDefault [ "*" ];
         layer = "top";
         position = "top";
         spacing = 0;
@@ -32,8 +34,8 @@
           "cpu"
           "battery"
           "clock"
-          "custom/power"
-        ];
+        ]
+        ++ lib.optional config.programs.wlogout.enable "custom/power";
 
         "hyprland/workspaces" = {
           format = "{icon}";
@@ -143,7 +145,7 @@
           ];
         };
 
-        "custom/power" = {
+        "custom/power" = lib.mkIf config.programs.wlogout.enable {
           format = "⏻";
           "on-click" = "wlogout";
           tooltip = false;

@@ -1,0 +1,60 @@
+let
+  feature = import ./feature.nix;
+in
+{
+  imports = [
+    (feature {
+      name = "nix.settings";
+      description = "personal Nix caches and garbage collection";
+      shared = import ../nix/common.nix;
+      nixos = _: { nix.settings.auto-optimise-store = true; };
+    })
+    (feature {
+      name = "system.tools";
+      description = "basic system command-line tools";
+      shared = import ../system/packages.nix;
+      nixos = { pkgs, ... }: {
+        environment.enableAllTerminfo = false;
+        environment.systemPackages = [ pkgs.unrar ];
+        environment.sessionVariables.EDITOR = "vim";
+      };
+      darwin = _: { environment.variables.EDITOR = "vim"; };
+    })
+    (feature {
+      name = "home.tools";
+      description = "personal command-line tools and aliases";
+      home = _: [ ../home/common.nix ];
+    })
+    (feature {
+      name = "home.manager";
+      description = "the Home Manager command-line program";
+      home = _: [ { programs.home-manager.enable = true; } ];
+    })
+    (feature {
+      name = "home.xdg";
+      description = "explicit XDG user directories";
+      platforms = [ "linux" ];
+      home = _: [ ../home/xdg-user-dirs.nix ];
+    })
+    (feature {
+      name = "system.locale";
+      description = "Chinese locale and Shanghai timezone";
+      platforms = [ "linux" ];
+      nixos = { lib, ... }: {
+        time.timeZone = lib.mkDefault "Asia/Shanghai";
+        i18n.defaultLocale = lib.mkDefault "zh_CN.UTF-8";
+      };
+    })
+    (feature {
+      name = "development.nixLd";
+      description = "running dynamically linked Linux binaries";
+      platforms = [ "linux" ];
+      nixos = _: { programs.nix-ld.enable = true; };
+    })
+    (feature {
+      name = "development.nil";
+      description = "the nil Nix language server";
+      shared = { pkgs, ... }: { environment.systemPackages = [ pkgs.nil ]; };
+    })
+  ];
+}

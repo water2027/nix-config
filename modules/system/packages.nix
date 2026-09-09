@@ -2,11 +2,9 @@
 
 {
   environment.systemPackages = with pkgs; [
-    git
     vim
     wget
     curl
-    proxychains-ng
     sops
     ssh-to-age
 

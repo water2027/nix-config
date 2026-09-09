@@ -1,50 +1,44 @@
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 let
   myIconTheme = pkgs.papirus-icon-theme.override { color = "black"; };
+  useColloid =
+    config.gtk.theme != null
+    && config.gtk.theme.name == "Colloid-Dark"
+    && config.gtk.theme.package == pkgs.colloid-gtk-theme;
 in
 {
-  # 安装相关包
-  home.packages = with pkgs; [
-    colloid-gtk-theme
-    # 推荐搭配的图标
-    # (papirus-icon-theme.override { color = "black"; })
-  ];
+  home.packages = lib.optionals useColloid [ pkgs.colloid-gtk-theme ];
 
-  # 声明式写入系统颜色偏好，Chrome 等应用通过
-  # org.gnome.desktop.interface.color-scheme 感知深色模式。
   dconf = {
     enable = true;
-    settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+    settings."org/gnome/desktop/interface".color-scheme = lib.mkDefault "prefer-dark";
   };
-
   gtk = {
-    gtk4.theme = null;
-
+    gtk4.theme = lib.mkDefault null;
     theme = {
-      name = "Colloid-Dark"; # 请确保名字与包内路径一致
-      package = pkgs.colloid-gtk-theme;
+      name = lib.mkDefault "Colloid-Dark";
+      package = lib.mkDefault pkgs.colloid-gtk-theme;
     };
-
     iconTheme = {
-      name = "Papirus-Dark";
-      package = myIconTheme;
+      name = lib.mkDefault "Papirus-Dark";
+      package = lib.mkDefault myIconTheme;
     };
-
-    # cursorTheme = {
-    #   name = "Bibata-Modern-Ice";
-    #   package = pkgs.bibata-cursors;
-    # };
-
-    gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
-    gtk2.extraConfig = ''
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = lib.mkDefault 1;
+    gtk2.extraConfig = lib.mkDefault ''
       gtk-application-prefer-dark-theme = 1
     '';
-
   };
-  xdg.configFile."gtk-4.0/assets".source =
-    "${pkgs.colloid-gtk-theme}/share/themes/Colloid-Dark/gtk-4.0/assets";
-  xdg.configFile."gtk-4.0/gtk.css".source =
-    "${pkgs.colloid-gtk-theme}/share/themes/Colloid-Dark/gtk-4.0/gtk.css";
-  xdg.configFile."gtk-4.0/gtk-dark.css".source =
-    "${pkgs.colloid-gtk-theme}/share/themes/Colloid-Dark/gtk-4.0/gtk-dark.css";
+
+  # These assets belong to Colloid; do not leave them behind after a theme override.
+  xdg.configFile = lib.mkIf useColloid {
+    "gtk-4.0/assets".source = "${pkgs.colloid-gtk-theme}/share/themes/Colloid-Dark/gtk-4.0/assets";
+    "gtk-4.0/gtk.css".source = "${pkgs.colloid-gtk-theme}/share/themes/Colloid-Dark/gtk-4.0/gtk.css";
+    "gtk-4.0/gtk-dark.css".source =
+      "${pkgs.colloid-gtk-theme}/share/themes/Colloid-Dark/gtk-4.0/gtk-dark.css";
+  };
 }

@@ -1,4 +1,10 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  osConfig,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   lua = lib.generators.mkLuaInline;
@@ -46,13 +52,9 @@ in
 {
   wayland.windowManager.hyprland.settings = {
     bind = [
-      (bind "${mainMod} + Q" (exec "kitty"))
       (bind "${mainMod} + D" (exec "copyq toggle"))
       (bind "${mainMod} + C" "hl.dsp.window.close()")
-      (bind "${mainMod} + E" (exec "thunar"))
       (bind "${mainMod} + R" (exec "fuzzel"))
-      (bind "${mainMod} + O" (exec (lib.getExe toggleWaybar)))
-      (bind "${mainMod} + Escape" (exec (lib.getExe togglePowerMenu)))
 
       (bind "${mainMod} + SHIFT + h" ''hl.dsp.layout("colresize -0.05")'')
       (bind "${mainMod} + SHIFT + l" ''hl.dsp.layout("colresize +0.05")'')
@@ -64,6 +66,14 @@ in
       (bind "${mainMod} + j" ''hl.dsp.focus({ direction = "d" })'')
       (bind "${mainMod} + F" ''hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" })'')
     ]
+    ++ lib.optional config.programs.kitty.enable (bind "${mainMod} + Q" (exec "kitty"))
+    ++ lib.optional osConfig.my.desktop.thunar.enable (bind "${mainMod} + E" (exec "thunar"))
+    ++ lib.optional config.programs.waybar.enable (
+      bind "${mainMod} + O" (exec (lib.getExe toggleWaybar))
+    )
+    ++ lib.optional config.programs.wlogout.enable (
+      bind "${mainMod} + Escape" (exec (lib.getExe togglePowerMenu))
+    )
     ++ map workspace [
       "1"
       "2"
@@ -82,7 +92,7 @@ in
       (bindWith "${mainMod} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
       (bindWith "${mainMod} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
     ]
-    ++ [
+    ++ lib.optionals osConfig.my.hardware.audio.enable [
       (bindWith "XF86AudioRaiseVolume" (exec "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+") {
         locked = true;
         repeating = true;
@@ -99,6 +109,8 @@ in
         locked = true;
         repeating = true;
       })
+    ]
+    ++ [
       (bindWith "XF86MonBrightnessUp" (exec "brightnessctl set 5%+") {
         locked = true;
         repeating = true;

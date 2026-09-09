@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   wayland.windowManager.hyprland.settings = {
     config = {
@@ -11,7 +12,7 @@
       output = "";
       mode = "preferred";
       position = "auto";
-      scale = 1.6;
+      scale = lib.mkDefault 1;
     };
   };
 }

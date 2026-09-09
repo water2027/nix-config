@@ -2,10 +2,13 @@
 
 let
   # 与 modules/themes/gtk/tokyo-night.nix 保持一致。
-  gtkTheme = config.gtk.theme.name;
-  iconTheme = config.gtk.iconTheme.name;
-  cursorTheme = config.home.pointerCursor.name;
-  cursorSize = toString config.home.pointerCursor.size;
+  gtkTheme = if config.gtk.theme != null then config.gtk.theme.name else "Adwaita";
+  iconTheme = if config.gtk.iconTheme != null then config.gtk.iconTheme.name else "Adwaita";
+  cursorTheme =
+    if config.home.pointerCursor.enable then config.home.pointerCursor.name else "Adwaita";
+  cursorSize = toString (
+    if config.home.pointerCursor.enable then config.home.pointerCursor.size else 24
+  );
 in
 {
   # XFCE 的 xfsettingsd 通过 xfconf 管理外观，

@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   hyprlandBin = "${pkgs.hyprland}/bin";
@@ -9,6 +14,7 @@ in
     enable = true;
     settings = import ./settings.nix {
       inherit hyprlandBin pkill;
+      tomatEnabled = config.services.tomat.enable;
     };
   };
 

@@ -55,11 +55,6 @@ in
     ./conf/layout.nix
     ./conf/misc.nix
 
-    ../common/waybar/home.nix
-    ../common/awww/home.nix
-    ../common/wayle/home.nix
-    ../common/wlogout/home.nix
-    ../common/fcitx/home.nix
   ];
   wayland.windowManager.hyprland = {
     systemd.enable = true;

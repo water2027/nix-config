@@ -10,7 +10,8 @@
     # 默认导入格式
     defaultSopsFormat = "yaml";
 
-    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    # Use sops-nix's SSH-host-key defaults only when OpenSSH is enabled.
+    # Other devices must provision sops.age.keyFile or sops.age.sshKeyPaths.
 
     secrets = {
       github_token_nix = {

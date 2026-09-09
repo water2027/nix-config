@@ -1,4 +1,9 @@
-{ lib, ... }:
+{
+  config,
+  osConfig,
+  lib,
+  ...
+}:
 
 {
   wayland.windowManager.hyprland.settings = {
@@ -7,9 +12,16 @@
         "hyprland.start"
         (lib.generators.mkLuaInline ''
           function()
-            hl.exec_cmd("hyprctl setcursor Nordzy-cursors 24")
+            ${lib.optionalString (config.home.pointerCursor.enable) ''
+              hl.exec_cmd(${
+                lib.generators.toLua { }
+                  "hyprctl setcursor ${lib.escapeShellArg config.home.pointerCursor.name} ${toString config.home.pointerCursor.size}"
+              })
+            ''}
             hl.exec_cmd("copyq --start-server")
-            hl.exec_cmd("systemctl --user start pipewire pipewire-pulse wireplumber")
+            ${lib.optionalString osConfig.my.hardware.audio.enable ''
+              hl.exec_cmd("systemctl --user start pipewire pipewire-pulse wireplumber")
+            ''}
             hl.exec_cmd("systemctl --user start hyprpolkitagent")
           end
         '')
