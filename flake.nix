@@ -43,6 +43,11 @@
       url = "github:iDvel/rime-ice";
       flake = false;
     };
+
+    dms = {
+      url = "github:AvengeMedia/DankMaterialShell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

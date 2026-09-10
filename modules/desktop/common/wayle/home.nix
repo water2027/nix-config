@@ -18,5 +18,11 @@ in
     };
   };
 
+  systemd.user.services.wayle = {
+    Unit.PartOf = lib.mkForce [ "hyprland-session.target" ];
+    Unit.After = lib.mkForce [ "hyprland-session.target" ];
+    Install.WantedBy = lib.mkForce [ "hyprland-session.target" ];
+  };
+
   xdg.configFile."wayle/styles/index.scss".source = ./styles/index.scss;
 }

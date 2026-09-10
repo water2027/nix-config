@@ -1,5 +1,13 @@
 { osConfig, lib, ... }:
 {
+  wayland.windowManager.niri.settings._children = lib.mkIf osConfig.my.desktop.niri.enable [
+    {
+      output = {
+        _args = [ "eDP-1" ];
+        scale = 1.6;
+      };
+    }
+  ];
   # Device-specific values only. Select features in configuration.nix.
   wayland.windowManager.hyprland.settings.monitor.scale =
     lib.mkIf osConfig.my.desktop.hyprland.enable 1.6;

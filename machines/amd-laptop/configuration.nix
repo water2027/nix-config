@@ -13,6 +13,8 @@
 
   # This is the only feature-selection entry for this device.
   my = {
+    desktop.niri.enable = true;
+    desktop.dms.enable = true;
     desktop.silentSDDM.enable = true;
     gaming.steam.enable = true;
     virtualisation.docker.enable = true;
@@ -52,6 +54,7 @@
     };
   };
   services.xserver.videoDrivers = [ "amdgpu" ];
+  services.displayManager.defaultSession = lib.mkIf config.my.desktop.hyprland.enable "hyprland";
   fileSystems."/".options = [ "compress=zstd" ];
   fileSystems."/home".options = [ "compress=zstd" ];
 

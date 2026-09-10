@@ -117,13 +117,13 @@ in
   systemd.user.services.awww-daemon = {
     Unit = {
       Description = "Awww Wayland wallpaper daemon";
-      PartOf = [ "graphical-session.target" ];
+      PartOf = [ "hyprland-session.target" ];
     };
     Service = {
       ExecStart = lib.getExe' pkgs.awww "awww-daemon";
       Restart = "on-failure";
     };
-    Install.WantedBy = [ "graphical-session.target" ];
+    Install.WantedBy = [ "hyprland-session.target" ];
   };
 
   systemd.user.services.awww-wallpaper = {
@@ -131,12 +131,12 @@ in
       Description = "Set a random wallpaper with awww";
       After = [ "awww-daemon.service" ];
       Requires = [ "awww-daemon.service" ];
-      PartOf = [ "graphical-session.target" ];
+      PartOf = [ "hyprland-session.target" ];
     };
     Service = {
       Type = "oneshot";
       ExecStart = lib.getExe initialWallpaper;
     };
-    Install.WantedBy = [ "graphical-session.target" ];
+    Install.WantedBy = [ "hyprland-session.target" ];
   };
 }

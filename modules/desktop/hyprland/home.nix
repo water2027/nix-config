@@ -21,6 +21,7 @@ in
 
   services.hypridle = {
     enable = true;
+    systemdTarget = "hyprland-session.target";
     settings = {
       general = {
         lock_cmd = "${pgrep} -x hyprlock >/dev/null || ${hyprlock}";
