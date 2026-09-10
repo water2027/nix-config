@@ -314,7 +314,9 @@ in
       };
     };
 
-    fcitx5.ignoreUserConfig = true;
+    # Home Manager writes these settings under ~/.config/fcitx5.
+    # Ignoring user paths also ignores our declarative profile and Rime selection.
+    fcitx5.ignoreUserConfig = false;
   };
 
   home.activation.deployRimeIce = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
