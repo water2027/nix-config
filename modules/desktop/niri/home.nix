@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   lib,
   pkgs,
   ...
@@ -11,7 +12,7 @@ let
     map (n: {
       "Mod+${toString n}".focus-workspace = toString n;
       "Mod+Shift+${toString n}".move-window-to-workspace = toString n;
-    }) (lib.range 1 9)
+    }) (lib.range 1 5)
   );
 in
 {
@@ -43,7 +44,7 @@ in
         xcursor-size = config.home.pointerCursor.size;
       };
       layout = {
-        gaps = 12;
+        gaps = 0;
         center-focused-column = "on-overflow";
         default-column-width.proportion = 0.5;
         preset-column-widths._children = map (p: { proportion = p; }) [
@@ -87,7 +88,7 @@ in
           "Mod+BracketRight" = action "consume-or-expel-window-right";
           "Mod+Shift+E" = action "quit";
           "Mod+Shift+Slash" = action "show-hotkey-overlay";
-          "Mod+Escape" = (action "toggle-keyboard-shortcuts-inhibit") // {
+          "Mod+Ctrl+Escape" = (action "toggle-keyboard-shortcuts-inhibit") // {
             _props.allow-inhibiting = false;
           };
           "Print" = action "screenshot";
@@ -123,6 +124,10 @@ in
             "${pkgs.playerctl}/bin/playerctl"
             "play-pause"
           ];
+          "XF86AudioPause" = spawn [
+            "${pkgs.playerctl}/bin/playerctl"
+            "play-pause"
+          ];
           "XF86AudioNext" = spawn [
             "${pkgs.playerctl}/bin/playerctl"
             "next"
@@ -143,9 +148,11 @@ in
             "5%-"
           ];
         }
+        // lib.optionalAttrs osConfig.my.desktop.thunar.enable {
+          "Mod+E" = spawn [ "${pkgs.thunar}/bin/thunar" ];
+        }
         // lib.optionalAttrs config.programs.kitty.enable {
           "Mod+Q" = spawn [ "${pkgs.kitty}/bin/kitty" ];
-          "Mod+Return" = spawn [ "${pkgs.kitty}/bin/kitty" ];
         };
     };
   };

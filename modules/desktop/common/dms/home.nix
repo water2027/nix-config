@@ -47,7 +47,6 @@ in
   wayland.windowManager.niri.settings.binds = {
     "Mod+R" = ipc "spotlight" "toggle";
     "Mod+D" = ipc "clipboard" "toggle";
-    "Mod+Alt+L" = ipc "lock" "lock";
-    "Mod+X" = ipc "powermenu" "toggle";
+    "Mod+Escape" = ipc "powermenu" "toggle";
   };
 }
