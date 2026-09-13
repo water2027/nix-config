@@ -1,3 +1,5 @@
+;;; files.el -*- lexical-binding: t; -*-
+
 (require 'dired)
 (require 'dired-x)
 

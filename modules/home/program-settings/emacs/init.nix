@@ -6,6 +6,8 @@ in
 {
   home.file = {
     ".emacs.d/init.el".text = ''
+      ;;; init.el -*- lexical-binding: t; -*-
+
       (let ((config-dir (expand-file-name "lisp" user-emacs-directory)))
         (dolist (file '("core.el"
                         "editing.el"

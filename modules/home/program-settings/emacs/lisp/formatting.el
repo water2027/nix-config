@@ -1,3 +1,5 @@
+;;; formatting.el -*- lexical-binding: t; -*-
+
 (use-package apheleia
   :ensure nil
   :defer 1

@@ -1,3 +1,5 @@
+;;; lsp.el -*- lexical-binding: t; -*-
+
 (require 'json)
 (require 'seq)
 

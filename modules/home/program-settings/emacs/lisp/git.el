@@ -1,3 +1,5 @@
+;;; git.el -*- lexical-binding: t; -*-
+
 (use-package diff-hl
   :ensure nil
   :defer 1

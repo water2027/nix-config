@@ -1,3 +1,5 @@
+;;; org.el -*- lexical-binding: t; -*-
+
 (setq org-directory (expand-file-name "~/org"))
 
 (make-directory org-directory t)

@@ -1,3 +1,5 @@
+;;; navigation.el -*- lexical-binding: t; -*-
+
 (use-package consult
   :ensure nil
   :defer t)

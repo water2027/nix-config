@@ -1,3 +1,5 @@
+;;; editing.el -*- lexical-binding: t; -*-
+
 (require 'subr-x)
 
 (setq-default indent-tabs-mode nil

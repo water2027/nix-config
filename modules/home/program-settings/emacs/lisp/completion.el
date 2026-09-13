@@ -1,3 +1,5 @@
+;;; completion.el -*- lexical-binding: t; -*-
+
 (require 'vertico)
 (require 'marginalia)
 (require 'savehist)
