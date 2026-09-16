@@ -53,6 +53,25 @@
       "net.ipv4.conf.all.forwarding" = 1;
     };
   };
+  # linux-firmware 20260910 regresses DMCUB on Radeon 680M (Rembrandt).
+  # Override only this blob, including in the initrd; remove after an upstream fix.
+  hardware.firmware = lib.mkBefore [
+    (pkgs.runCommand "rembrandt-dmcub-firmware-20260810"
+      {
+        src = pkgs.fetchFromGitLab {
+          owner = "kernel-firmware";
+          repo = "linux-firmware";
+          tag = "20260810";
+          hash = "sha256-P/fPpqaatp8Z2GV+I/OChiWGn6AhV+8w1RMFuX/LqHc=";
+        };
+        meta.priority = 0;
+      }
+      ''
+        install -Dm644 "$src/amdgpu/yellow_carp_dmcub.bin" \
+          "$out/lib/firmware/amdgpu/yellow_carp_dmcub.bin"
+      ''
+    )
+  ];
   services.xserver.videoDrivers = [ "amdgpu" ];
   services.displayManager.defaultSession = lib.mkIf config.my.desktop.hyprland.enable "hyprland";
   fileSystems."/".options = [ "compress=zstd" ];
@@ -69,7 +88,8 @@
 
   systemd.services.nix-daemon.environment = lib.mkIf config.my.nix.proxy.enable (
     let
-      noProxy = "127.0.0.1,localhost,::1,.cn,mirrors.tuna.tsinghua.edu.cn,.tuna.tsinghua.edu.cn,mirrors.ustc.edu.cn,.ustc.edu.cn";
+      # ELPA archives are reachable directly; the proxy can fail during TLS negotiation.
+      noProxy = "127.0.0.1,localhost,::1,.cn,mirrors.tuna.tsinghua.edu.cn,.tuna.tsinghua.edu.cn,mirrors.ustc.edu.cn,.ustc.edu.cn,elpa.gnu.org,elpa.nongnu.org";
     in
     {
       no_proxy = noProxy;

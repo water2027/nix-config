@@ -27,8 +27,6 @@ let
   pgrep = "${pkgs.procps}/bin/pgrep";
   pkill = "${pkgs.procps}/bin/pkill";
   wlogout = lib.getExe pkgs.wlogout;
-  waybar = lib.getExe pkgs.waybar;
-  waybarPattern = lib.escapeShellArg "(^|/)(waybar|\\.waybar-wrapped)( |$)";
   togglePowerMenu = pkgs.writeShellScriptBin "toggle-power-menu" ''
     if ${pgrep} -x wlogout >/dev/null; then
       ${pkill} -x wlogout
@@ -36,13 +34,6 @@ let
     fi
 
     exec ${wlogout}
-  '';
-  toggleWaybar = pkgs.writeShellScriptBin "toggle-waybar" ''
-    if ${pgrep} -f ${waybarPattern} >/dev/null; then
-      ${pkill} -TERM -f ${waybarPattern}
-    else
-      exec ${waybar}
-    fi
   '';
   workspace = number: bind "${mainMod} + ${number}" ''hl.dsp.focus({ workspace = "${number}" })'';
   moveToWorkspace =
@@ -68,8 +59,8 @@ in
     ]
     ++ lib.optional config.programs.kitty.enable (bind "${mainMod} + Q" (exec "kitty"))
     ++ lib.optional osConfig.my.desktop.thunar.enable (bind "${mainMod} + E" (exec "thunar"))
-    ++ lib.optional config.programs.waybar.enable (
-      bind "${mainMod} + O" (exec (lib.getExe toggleWaybar))
+    ++ lib.optional osConfig.my.desktop.wayle.enable (
+      bind "${mainMod} + O" (exec "${lib.getExe config.services.wayle.package} panel toggle")
     )
     ++ lib.optional config.programs.wlogout.enable (
       bind "${mainMod} + Escape" (exec (lib.getExe togglePowerMenu))
