@@ -26,7 +26,6 @@
         cape
         consult
         corfu
-        corfu-terminal
         diff-hl
         elfeed
         embark

@@ -56,10 +56,7 @@
         corfu-preselect 'first
         corfu-on-exact-match nil
         global-corfu-modes '((not org-mode) t))
-  (global-corfu-mode 1)
-  (unless (display-graphic-p)
-    (require 'corfu-terminal)
-    (corfu-terminal-mode 1)))
+  (global-corfu-mode 1))
 
 (water/enable-corfu)
 
