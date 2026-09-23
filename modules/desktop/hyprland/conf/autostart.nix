@@ -18,7 +18,9 @@
                   "hyprctl setcursor ${lib.escapeShellArg config.home.pointerCursor.name} ${toString config.home.pointerCursor.size}"
               })
             ''}
-            hl.exec_cmd("copyq --start-server")
+            ${lib.optionalString (osConfig.my.desktop.hyprland.shell == "none") ''
+              hl.exec_cmd("copyq --start-server")
+            ''}
             ${lib.optionalString osConfig.my.hardware.audio.enable ''
               hl.exec_cmd("systemctl --user start pipewire pipewire-pulse wireplumber")
             ''}

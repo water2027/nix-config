@@ -5,16 +5,6 @@
   ...
 }:
 let
-  dms = lib.getExe config.programs.dank-material-shell.package;
-  ipc = target: method: {
-    spawn = [
-      dms
-      "ipc"
-      "call"
-      target
-      method
-    ];
-  };
   initialSettings = pkgs.writeText "dms-initial-settings.json" (
     builtins.toJSON {
       acLockTimeout = 600;
@@ -31,10 +21,8 @@ in
 {
   programs.dank-material-shell = {
     enable = true;
-    systemd = {
-      enable = true;
-      target = "niri.service";
-    };
+    # Session-specific services are managed by common/shell/home.nix.
+    systemd.enable = false;
     enableCalendarEvents = false;
   };
   # Seed once: DMS can subsequently save changes made in its settings UI.
@@ -44,9 +32,4 @@ in
       run install -m 600 ${initialSettings} "${config.xdg.configHome}/DankMaterialShell/settings.json"
     fi
   '';
-  wayland.windowManager.niri.settings.binds = {
-    "Mod+R" = ipc "spotlight" "toggle";
-    "Mod+D" = ipc "clipboard" "toggle";
-    "Mod+Escape" = ipc "powermenu" "toggle";
-  };
 }

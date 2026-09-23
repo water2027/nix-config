@@ -43,9 +43,7 @@ in
 {
   wayland.windowManager.hyprland.settings = {
     bind = [
-      (bind "${mainMod} + D" (exec "copyq toggle"))
       (bind "${mainMod} + C" "hl.dsp.window.close()")
-      (bind "${mainMod} + R" (exec "fuzzel"))
 
       (bind "${mainMod} + SHIFT + h" ''hl.dsp.layout("colresize -0.05")'')
       (bind "${mainMod} + SHIFT + l" ''hl.dsp.layout("colresize +0.05")'')
@@ -57,9 +55,13 @@ in
       (bind "${mainMod} + j" ''hl.dsp.focus({ direction = "d" })'')
       (bind "${mainMod} + F" ''hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" })'')
     ]
+    ++ lib.optionals (osConfig.my.desktop.hyprland.shell == "none") [
+      (bind "${mainMod} + D" (exec "copyq toggle"))
+      (bind "${mainMod} + R" (exec "fuzzel"))
+    ]
     ++ lib.optional config.programs.kitty.enable (bind "${mainMod} + Q" (exec "kitty"))
     ++ lib.optional osConfig.my.desktop.thunar.enable (bind "${mainMod} + E" (exec "thunar"))
-    ++ lib.optional osConfig.my.desktop.wayle.enable (
+    ++ lib.optional config.services.wayle.enable (
       bind "${mainMod} + O" (exec "${lib.getExe config.services.wayle.package} panel toggle")
     )
     ++ lib.optional config.programs.wlogout.enable (

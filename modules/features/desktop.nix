@@ -3,7 +3,8 @@ let
   hyprlandAccessory =
     name: description: home:
     feature {
-      inherit name description home;
+      inherit name description;
+      home = args: if args.config.my.desktop.hyprland.shell == "none" then home args else [ ];
       platforms = [ "linux" ];
       nixos = { config, ... }: {
         assertions = [
@@ -17,30 +18,13 @@ let
 in
 {
   imports = [
+    ./desktop-shell.nix
     (feature {
       name = "desktop.niri";
       description = "the niri scrollable tiling desktop session";
       platforms = [ "linux" ];
       nixos = args: import ../desktop/niri/system.nix args;
       home = _: [ ../desktop/niri/home.nix ];
-    })
-    (feature {
-      name = "desktop.dms";
-      description = "Dank Material Shell for the niri session";
-      platforms = [ "linux" ];
-      nixos = { config, ... }: {
-        assertions = [
-          {
-            assertion = config.my.desktop.niri.enable;
-            message = "my.desktop.dms requires my.desktop.niri.enable.";
-          }
-        ];
-        security.pam.services.dankshell = { };
-      };
-      home = { inputs, ... }: [
-        inputs.dms.homeModules.dank-material-shell
-        ../desktop/common/dms/home.nix
-      ];
     })
     (feature {
       name = "desktop.hyprland";

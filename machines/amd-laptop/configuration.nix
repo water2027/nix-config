@@ -14,7 +14,8 @@
   # This is the only feature-selection entry for this device.
   my = {
     desktop.niri.enable = true;
-    desktop.dms.enable = true;
+    desktop.niri.shell = "noctalia";
+    desktop.hyprland.shell = "none";
     desktop.silentSDDM.enable = true;
     gaming.steam.enable = true;
     virtualisation.docker.enable = true;

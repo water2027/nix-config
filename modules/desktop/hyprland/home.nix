@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, osConfig, ... }:
 
 let
   hyprctl = "${pkgs.hyprland}/bin/hyprctl";
@@ -20,7 +20,7 @@ in
   ];
 
   services.hypridle = {
-    enable = true;
+    enable = osConfig.my.desktop.hyprland.shell == "none";
     systemdTarget = "hyprland-session.target";
     settings = {
       general = {
