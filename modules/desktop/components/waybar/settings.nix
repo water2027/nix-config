@@ -1,136 +1,142 @@
-{ lib, pkgs, actions, workspace }:
 {
-      mainBar = {
-        output = [ "*" ];
-        layer = "top";
-        position = "top";
-        spacing = 0;
-        "margin-top" = 4;
-        "margin-left" = 0;
-        "margin-right" = 4;
-        "margin-bottom" = 0;
-        height = 36;
+  lib,
+  pkgs,
+  actions,
+  workspace,
+}:
+{
+  mainBar = {
+    output = [ "*" ];
+    layer = "top";
+    position = "top";
+    spacing = 0;
+    "margin-top" = 4;
+    "margin-left" = 0;
+    "margin-right" = 4;
+    "margin-bottom" = 0;
+    height = 36;
 
-        "modules-left" = [ workspace.name ];
+    "modules-left" = [ workspace.name ];
 
-        "modules-center" = [
-          "tray"
-        ];
+    "modules-center" = [
+      "tray"
+    ];
 
-        "modules-right" = [
-          "pulseaudio"
-          "network"
-          "memory"
-          "cpu"
-          "battery"
-          "clock"
-        ]
-        ++ lib.optional (actions ? "powerMenu.toggle") "custom/power";
+    "modules-right" = [
+      "pulseaudio"
+      "network"
+      "memory"
+      "cpu"
+      "battery"
+      "clock"
+    ]
+    ++ lib.optional (actions ? "powerMenu.toggle") "custom/power";
 
-        ${workspace.name} = workspace.settings;
+    ${workspace.name} = workspace.settings;
 
-        tray = {
-          "icon-size" = 21;
-          spacing = 10;
+    tray = {
+      "icon-size" = 21;
+      spacing = 10;
+    };
+
+    clock = {
+      interval = 1;
+      format = " {:%H:%M}";
+      "format-alt" = " {:%m-%d %H:%M:%S}";
+      timezone = "Asia/Shanghai";
+      "tooltip-format" = "{calendar}";
+      calendar = {
+        mode = "month";
+        "mode-mon-col" = 3;
+        "weeks-pos" = "right";
+        "on-scroll" = 1;
+        format = {
+          months = "<span color='#ffead3'>{}</span>";
+          days = "<span color='#ecc6d9'>{}</span>";
+          weekdays = "<span color='#ffcc66'>{}</span>";
+          today = "<span color='#ff6699'><u>{}</u></span>";
         };
-
-        clock = {
-          interval = 1;
-          format = " {:%H:%M}";
-          "format-alt" = " {:%m-%d %H:%M:%S}";
-          timezone = "Asia/Shanghai";
-          "tooltip-format" = "{calendar}";
-          calendar = {
-            mode = "month";
-            "mode-mon-col" = 3;
-            "weeks-pos" = "right";
-            "on-scroll" = 1;
-            format = {
-              months = "<span color='#ffead3'>{}</span>";
-              days = "<span color='#ecc6d9'>{}</span>";
-              weekdays = "<span color='#ffcc66'>{}</span>";
-              today = "<span color='#ff6699'><u>{}</u></span>";
-            };
-          };
-          actions = {
-            "on-click-right" = "mode";
-            "on-click-forward" = "tz_up";
-            "on-click-backward" = "tz_down";
-            "on-scroll-up" = "shift_up";
-            "on-scroll-down" = "shift_down";
-          };
-        };
-
-        cpu = {
-          interval = 1;
-          format = " {usage:1}%";
-          tooltip = true;
-        };
-
-        memory = {
-          interval = 1;
-          format = "{used:0.1f}G";
-          tooltip = true;
-          "tooltip-format" = " RAM: {used:0.2f}G / {total:0.2f}G\nSwap: {swapUsed:0.2f}G / {swapTotal:0.2f}G";
-        };
-
-        network = {
-          interval = 1;
-          "format-wifi" = " {signalStrength}%";
-          "format-ethernet" = " {ifname}";
-          "format-linked" = " No IP ({ifname})";
-          "format-disconnected" = " Disconnected";
-          "tooltip-format" = "{ifname}: {ipaddr}/{cidr}, Gateway: {gwaddr}";
-          "format-alt" = " {essid}";
-        };
-
-        pulseaudio = {
-          "scroll-step" = 5;
-          format = "{icon} {volume:2}%";
-          "format-muted" = "";
-          "format-bluetooth" = "{icon} {volume}%";
-          "format-bluetooth-muted" = " ";
-          "format-icons" = {
-            default = [
-              ""
-              ""
-              ""
-            ];
-          };
-          "on-click-right" = "${pkgs.pavucontrol}/bin/pavucontrol";
-          "ignored-sinks" = [
-            "AudioRelay Virtual Sink"
-            "Recorder Sink"
-          ];
-        };
-
-        battery = {
-          interval = 60;
-          states = {
-            warning = 30;
-            critical = 15;
-          };
-          format = "{icon} {capacity}%";
-          "format-icons" = [
-            "󰂎"
-            "󰁺"
-            "󰁻"
-            "󰁼"
-            "󰁽"
-            "󰁾"
-            "󰁿"
-            "󰂀"
-            "󰂁"
-            "󰂂"
-            "󰁹"
-          ];
-        };
-
-        "custom/power" = lib.mkIf (actions ? "powerMenu.toggle") {
-          format = "⏻";
-          "on-click" = lib.escapeShellArgs actions."powerMenu.toggle";
-          tooltip = false;
-        };
-
       };
+      actions = {
+        "on-click-right" = "mode";
+        "on-click-forward" = "tz_up";
+        "on-click-backward" = "tz_down";
+        "on-scroll-up" = "shift_up";
+        "on-scroll-down" = "shift_down";
+      };
+    };
+
+    cpu = {
+      interval = 1;
+      format = " {usage:1}%";
+      tooltip = true;
+    };
+
+    memory = {
+      interval = 1;
+      format = "{used:0.1f}G";
+      tooltip = true;
+      "tooltip-format" = " RAM: {used:0.2f}G / {total:0.2f}G\nSwap: {swapUsed:0.2f}G / {swapTotal:0.2f}G";
+    };
+
+    network = {
+      interval = 1;
+      "format-wifi" = " {signalStrength}%";
+      "format-ethernet" = " {ifname}";
+      "format-linked" = " No IP ({ifname})";
+      "format-disconnected" = " Disconnected";
+      "tooltip-format" = "{ifname}: {ipaddr}/{cidr}, Gateway: {gwaddr}";
+      "format-alt" = " {essid}";
+    };
+
+    pulseaudio = {
+      "scroll-step" = 5;
+      format = "{icon} {volume:2}%";
+      "format-muted" = "";
+      "format-bluetooth" = "{icon} {volume}%";
+      "format-bluetooth-muted" = " ";
+      "format-icons" = {
+        default = [
+          ""
+          ""
+          ""
+        ];
+      };
+      "on-click-right" = "${pkgs.pavucontrol}/bin/pavucontrol";
+      "ignored-sinks" = [
+        "AudioRelay Virtual Sink"
+        "Recorder Sink"
+      ];
+    };
+
+    battery = {
+      interval = 60;
+      states = {
+        warning = 30;
+        critical = 15;
+      };
+      format = "{icon} {capacity}%";
+      "format-icons" = [
+        "󰂎"
+        "󰁺"
+        "󰁻"
+        "󰁼"
+        "󰁽"
+        "󰁾"
+        "󰁿"
+        "󰂀"
+        "󰂁"
+        "󰂂"
+        "󰁹"
+      ];
+    };
+
+  }
+  // lib.optionalAttrs (actions ? "powerMenu.toggle") {
+    "custom/power" = {
+      format = "⏻";
+      "on-click" = lib.escapeShellArgs actions."powerMenu.toggle";
+      tooltip = false;
+    };
+  };
 }

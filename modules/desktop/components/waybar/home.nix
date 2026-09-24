@@ -43,7 +43,9 @@ in
         barConfig = pkgs.writeText "waybar-${session}.json" (
           builtins.toJSON (
             lib.mapAttrsToList (name: value: value // { inherit name; }) (
-              lib.recursiveUpdate base config.programs.waybar.settings
+              lib.recursiveUpdate base (
+                lib.filterAttrsRecursive (_: value: value != null) config.programs.waybar.settings
+              )
             )
           )
         );

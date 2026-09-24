@@ -10,6 +10,7 @@ let
     ++ (import ./bindings.nix { inherit lib; })
     ++ (import ./services.nix { inherit lib; })
     ++ (import ./components.nix { inherit lib flake; })
-    ++ (import ./shells.nix { inherit lib resolve flake; });
+    ++ (import ./shells.nix { inherit lib resolve flake; })
+    ++ (import ./waybar.nix { inherit lib flake; });
 in
 if failures == [ ] then { inherit failures; } else throw (builtins.toJSON failures)
