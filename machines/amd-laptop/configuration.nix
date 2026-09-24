@@ -13,9 +13,11 @@
 
   # This is the only feature-selection entry for this device.
   my = {
-    desktop.niri.enable = true;
-    desktop.niri.shell = "noctalia";
-    desktop.hyprland.shell = "none";
+    desktop.sessions.niri = {
+      enable = true;
+      profile = "noctalia";
+    };
+    desktop.defaultSession = "hyprland";
     desktop.silentSDDM.enable = true;
     gaming.steam.enable = true;
     virtualisation.docker.enable = true;
@@ -74,7 +76,6 @@
     )
   ];
   services.xserver.videoDrivers = [ "amdgpu" ];
-  services.displayManager.defaultSession = lib.mkIf config.my.desktop.hyprland.enable "hyprland";
   fileSystems."/".options = [ "compress=zstd" ];
   fileSystems."/home".options = [ "compress=zstd" ];
 

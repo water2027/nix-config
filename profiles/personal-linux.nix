@@ -22,12 +22,21 @@
       media.enable = lib.mkDefault true;
     };
     desktop = {
-      hyprland.enable = lib.mkDefault true;
+      sessions.hyprland = {
+        enable = lib.mkDefault true;
+        profile = lib.mkDefault "classic";
+      };
+      profiles.classic = {
+        preset = "standalone";
+        providers.screenshot = "grim";
+        panels = [
+          "waybar"
+          "wayle"
+        ];
+        componentSettings.waybar.autostart = false;
+      };
+      profiles.noctalia.preset = "noctalia";
       sddm.enable = lib.mkDefault true;
-      waybar.enable = lib.mkDefault true;
-      wayle.enable = lib.mkDefault true;
-      wallpaper.enable = lib.mkDefault true;
-      wlogout.enable = lib.mkDefault true;
       fcitx.enable = lib.mkDefault true;
       theme.enable = lib.mkDefault true;
       cursor.enable = lib.mkDefault true;

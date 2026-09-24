@@ -1,58 +1,9 @@
 let
   feature = import ./feature.nix;
-  hyprlandAccessory =
-    name: description: home:
-    feature {
-      inherit name description;
-      home = args: if args.config.my.desktop.hyprland.shell == "none" then home args else [ ];
-      platforms = [ "linux" ];
-      nixos = { config, ... }: {
-        assertions = [
-          {
-            assertion = config.my.desktop.hyprland.enable;
-            message = "my.${name}.enable uses the Hyprland session; enable my.desktop.hyprland.enable as well.";
-          }
-        ];
-      };
-    };
 in
 {
   imports = [
-    ./desktop-shell.nix
-    (feature {
-      name = "desktop.niri";
-      description = "the niri scrollable tiling desktop session";
-      platforms = [ "linux" ];
-      nixos = args: import ../desktop/niri/system.nix args;
-      home = _: [ ../desktop/niri/home.nix ];
-    })
-    (feature {
-      name = "desktop.hyprland";
-      description = "the Hyprland desktop session";
-      platforms = [ "linux" ];
-      nixos =
-        { pkgs, lib, ... }@args:
-        lib.mkMerge [
-          (import ../desktop/hyprland/system.nix args)
-          {
-            programs.hyprland.enable = true;
-            programs.hyprlock.enable = true;
-            services.xserver.enable = true;
-            services.dbus.enable = true;
-            xdg.portal.enable = true;
-            hardware.graphics = {
-              enable = true;
-              enable32Bit = lib.mkDefault pkgs.stdenv.hostPlatform.isx86_64;
-            };
-            services.displayManager.defaultSession = lib.mkDefault "hyprland";
-            environment.sessionVariables.NIXOS_OZONE_WL = "1";
-          }
-        ];
-      home = _: [
-        ../desktop/hyprland/home.nix
-        { wayland.windowManager.hyprland.enable = true; }
-      ];
-    })
+    ../desktop/composition/system.nix
     (feature {
       name = "desktop.xfce";
       description = "the XFCE desktop session";
@@ -92,18 +43,6 @@ in
         };
       };
     })
-    (hyprlandAccessory "desktop.waybar" "the Waybar panel" (_: [
-      ../desktop/common/waybar/home.nix
-      { programs.waybar.enable = true; }
-    ]))
-    (hyprlandAccessory "desktop.wayle" "the Wayle panel" (_: [ ../desktop/common/wayle/home.nix ]))
-    (hyprlandAccessory "desktop.wallpaper" "awww wallpapers and wallpaper picker" (_: [
-      ../desktop/common/awww/home.nix
-    ]))
-    (hyprlandAccessory "desktop.wlogout" "the wlogout power menu" (_: [
-      ../desktop/common/wlogout/home.nix
-      { programs.wlogout.enable = true; }
-    ]))
     (feature {
       name = "desktop.fcitx";
       description = "Fcitx5 with Rime Ice";

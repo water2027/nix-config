@@ -4,20 +4,39 @@
     programs.noctalia = {
       enable = true;
       systemd.enable = false;
-      settings.theme = { mode = "dark"; source = "builtin"; builtin = "Catppuccin"; };
+      settings.theme = {
+        mode = "dark";
+        source = "builtin";
+        builtin = "Catppuccin";
+      };
     };
-    my.desktopRuntime.components.noctalia = _:
+    my.desktopRuntime.components.noctalia =
+      _:
       let
         exe = lib.getExe config.programs.noctalia.package;
-        panel = name: [ exe "msg" "panel-toggle" name ];
-      in {
+        panel = name: [
+          exe
+          "msg"
+          "panel-toggle"
+          name
+        ];
+      in
+      {
         actions = {
           "launcher.toggle" = panel "launcher";
           "clipboard.toggle" = panel "clipboard";
           "powerMenu.toggle" = panel "session";
-          lock = [ exe "msg" "session" "lock" ];
+          lock = [
+            exe
+            "msg"
+            "session"
+            "lock"
+          ];
         };
-        services.daemon.serviceConfig = { ExecStart = exe; Restart = "on-failure"; };
+        services.daemon.serviceConfig = {
+          ExecStart = exe;
+          Restart = "on-failure";
+        };
       };
   };
 }

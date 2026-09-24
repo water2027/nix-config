@@ -1,98 +1,79 @@
-{ pkgs, osConfig, ... }:
-
-let
-  hyprctl = "${pkgs.hyprland}/bin/hyprctl";
-  hyprlock = "${pkgs.hyprlock}/bin/hyprlock";
-  loginctl = "${pkgs.systemd}/bin/loginctl";
-  pgrep = "${pkgs.procps}/bin/pgrep";
-in
-
+{ config, lib, ... }:
 {
-  home.packages = with pkgs; [
-    fuzzel
-    copyq
-    brightnessctl
-    grim
-    pavucontrol
-    playerctl
-    slurp
-    wl-clipboard
-  ];
+  imports =
+    map
+      (
+        path:
+        (
+          {
+            config,
+            lib,
+            pkgs,
+            osConfig,
+            ...
+          }@args:
+          {
+            config = lib.mkIf config.wayland.windowManager.hyprland.enable (
+              let
+                module = import path;
+              in
+              if builtins.isFunction module then module args else module
+            );
+          }
+        )
+      )
+      [
+        ./conf/autostart.nix
+        ./conf/animations.nix
+        ./conf/environment.nix
+        ./conf/input.nix
+        ./conf/monitor.nix
+        ./conf/workspace.nix
+        ./conf/window.nix
+        ./conf/windowrule.nix
+        ./conf/layout.nix
+        ./conf/misc.nix
 
-  services.hypridle = {
-    enable = osConfig.my.desktop.hyprland.shell == "none";
-    systemdTarget = "hyprland-session.target";
-    settings = {
-      general = {
-        lock_cmd = "${pgrep} -x hyprlock >/dev/null || ${hyprlock}";
-        before_sleep_cmd = "${loginctl} lock-session";
-        after_sleep_cmd = "${hyprctl} dispatch dpms on";
+      ];
+  config = lib.mkIf (config.my.desktopRuntime.sessions ? hyprland) {
+    wayland.windowManager.hyprland = {
+      enable = true;
+      systemd.enable = true;
+      configType = "lua";
+      settings = {
+        env = [
+          {
+            _args = [
+              "XDG_CURRENT_DESKTOP"
+              "Hyprland"
+            ];
+          }
+          {
+            _args = [
+              "XDG_SESSION_TYPE"
+              "wayland"
+            ];
+          }
+          {
+            _args = [
+              "XDG_SESSION_DESKTOP"
+              "Hyprland"
+            ];
+          }
+          {
+            _args = [
+              "QT_QPA_PLATFORM"
+              "wayland;xcb"
+            ];
+          }
+          {
+            _args = [
+              "GDK_BACKEND"
+              "wayland,x11,*"
+            ];
+          }
+        ];
       };
-
-      listener = [
-        {
-          timeout = 600;
-          on-timeout = "${loginctl} lock-session";
-        }
-        {
-          timeout = 900;
-          on-timeout = "${hyprctl} dispatch dpms off";
-          on-resume = "${hyprctl} dispatch dpms on";
-        }
-      ];
-    };
-  };
-
-  imports = [
-    ./conf/autostart.nix
-    ./conf/animations.nix
-    ./conf/environment.nix
-    ./conf/input.nix
-    ./conf/monitor.nix
-    ./conf/workspace.nix
-    ./conf/window.nix
-    ./conf/windowrule.nix
-    ./conf/keybinding.nix
-    ./conf/layout.nix
-    ./conf/misc.nix
-
-  ];
-  wayland.windowManager.hyprland = {
-    systemd.enable = true;
-    configType = "lua";
-    settings = {
-      env = [
-        {
-          _args = [
-            "XDG_CURRENT_DESKTOP"
-            "Hyprland"
-          ];
-        }
-        {
-          _args = [
-            "XDG_SESSION_TYPE"
-            "wayland"
-          ];
-        }
-        {
-          _args = [
-            "XDG_SESSION_DESKTOP"
-            "Hyprland"
-          ];
-        }
-        {
-          _args = [
-            "QT_QPA_PLATFORM"
-            "wayland;xcb"
-          ];
-        }
-        {
-          _args = [
-            "GDK_BACKEND"
-            "wayland,x11,*"
-          ];
-        }
-      ];
     };
   };
 }

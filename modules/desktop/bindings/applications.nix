@@ -1,15 +1,27 @@
 let
-  app = key: action: { modifiers = [ "Mod" ]; inherit key action; };
-  media = key: action: { inherit key action; allowWhenLocked = true; };
+  app = key: action: {
+    modifiers = [ "Mod" ];
+    inherit key action;
+  };
+  media = key: action: {
+    inherit key action;
+    allowWhenLocked = true;
+  };
   repeated = key: action: media key action // { repeat = true; };
-in {
+in
+{
   launcher = app "R" "launcher.toggle";
   clipboard = app "D" "clipboard.toggle";
   terminal = app "Q" "terminal.open";
   fileManager = app "E" "fileManager.open";
   powerMenu = app "Escape" "powerMenu.toggle";
   wallpaper = app "P" "wallpaper.pick";
-  randomWallpaper = app "P" "wallpaper.random" // { modifiers = [ "Mod" "Shift" ]; };
+  randomWallpaper = app "P" "wallpaper.random" // {
+    modifiers = [
+      "Mod"
+      "Shift"
+    ];
+  };
   volumeUp = repeated "XF86AudioRaiseVolume" "audio.raise";
   volumeDown = repeated "XF86AudioLowerVolume" "audio.lower";
   mute = repeated "XF86AudioMute" "audio.mute";

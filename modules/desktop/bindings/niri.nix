@@ -1,6 +1,11 @@
 { lib }:
-let b = modifiers: key: action: { inherit modifiers key action; };
-in {
+let
+  b = modifiers: key: action: {
+    inherit modifiers key action;
+    repeat = true;
+  };
+in
+{
   close = b [ "Mod" ] "C" "window.close";
   left = b [ "Mod" ] "H" "window.left";
   right = b [ "Mod" ] "L" "window.right";
@@ -23,11 +28,16 @@ in {
   consumeRight = b [ "Mod" ] "BracketRight" "niri.consumeRight";
   quit = b [ "Mod" "Shift" ] "E" "niri.quit";
   hotkeys = b [ "Mod" "Shift" ] "Slash" "niri.hotkeys";
-  inhibit = b [ "Mod" "Ctrl" ] "Escape" "niri.inhibit" // { allowInhibiting = false; };
-  screenshot = b [] "Print" "niri.screenshot";
+  inhibit = b [ "Mod" "Ctrl" ] "Escape" "niri.inhibit" // {
+    allowInhibiting = false;
+  };
+  screenshot = b [ ] "Print" "niri.screenshot";
   screenshotWindow = b [ "Alt" ] "Print" "niri.screenshotWindow";
   screenshotScreen = b [ "Ctrl" ] "Print" "niri.screenshotScreen";
-} // lib.mergeAttrsList (map (n: {
-  "workspace${toString n}" = b [ "Mod" ] (toString n) "workspace.${toString n}";
-  "moveWorkspace${toString n}" = b [ "Mod" "Shift" ] (toString n) "workspace.move.${toString n}";
-}) (lib.range 1 5))
+}
+// lib.mergeAttrsList (
+  map (n: {
+    "workspace${toString n}" = b [ "Mod" ] (toString n) "workspace.${toString n}";
+    "moveWorkspace${toString n}" = b [ "Mod" "Shift" ] (toString n) "workspace.move.${toString n}";
+  }) (lib.range 1 5)
+)

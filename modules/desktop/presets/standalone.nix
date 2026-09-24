@@ -1,5 +1,6 @@
 {
   providers = {
+    authentication = "hyprpolkitagent";
     launcher = "fuzzel";
     clipboard = "copyq";
     terminal = "kitty";

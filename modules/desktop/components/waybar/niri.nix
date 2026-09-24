@@ -1,4 +1,6 @@
 {
   name = "niri/workspaces";
-  settings = { format = "{index}"; };
+  settings = {
+    format = "{index}";
+  };
 }

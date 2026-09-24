@@ -7,6 +7,6 @@
     on-click = "activate";
     on-scroll-up = "${pkgs.hyprland}/bin/hyprctl dispatch workspace e+1";
     on-scroll-down = "${pkgs.hyprland}/bin/hyprctl dispatch workspace e-1";
-    format-icons = {};
+    format-icons = { };
   };
 }

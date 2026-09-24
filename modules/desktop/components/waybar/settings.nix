@@ -1,7 +1,7 @@
 { lib, pkgs, actions, workspace }:
 {
       mainBar = {
-        output = lib.mkDefault [ "*" ];
+        output = [ "*" ];
         layer = "top";
         position = "top";
         spacing = 0;
