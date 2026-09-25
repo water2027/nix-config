@@ -13,7 +13,16 @@ let
       profile = profiles.${session.profile} or { };
       presetName = profile.preset or null;
       preset = if presetName == null then { } else presets.${presetName} or { };
-      providers = (preset.providers or { }) // (profile.providers or { });
+      # Native capabilities are fallbacks; explicit providers (including null) win.
+      defaults = lib.mergeAttrsList (
+        lib.mapAttrsToList (
+          id: meta:
+          lib.optionalAttrs (builtins.elem wm (meta.defaultForWms or [ ])) (
+            lib.genAttrs meta.capabilities (_: id)
+          )
+        ) registry
+      );
+      providers = defaults // (preset.providers or { }) // (profile.providers or { });
       panels = if (profile.panels or null) == null then preset.panels or [ ] else profile.panels;
       components = lib.unique (lib.filter (v: v != null) (builtins.attrValues providers) ++ panels);
       settings = lib.recursiveUpdate (preset.componentSettings or { }) (profile.componentSettings or { });

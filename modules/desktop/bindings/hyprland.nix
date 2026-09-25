@@ -19,9 +19,6 @@ in
     mouse = true;
   };
   panel = b [ "Mod" ] "O" "panel.toggle";
-  screenshot = b [ ] "Print" "screenshot.region" // {
-    allowWhenLocked = true;
-  };
 }
 // lib.mergeAttrsList (
   map (n: {

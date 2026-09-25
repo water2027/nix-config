@@ -40,6 +40,18 @@ let
     };
 in
 lib.runTests {
+  testNativeScreenshotOverridesShell = {
+    expr = (run { providers.screenshot = "niri"; }).errors;
+    expected = [ ];
+  };
+  testDisabledScreenshotOverridesShell = {
+    expr = (run { providers.screenshot = null; }).sessions.niri.providers.screenshot;
+    expected = null;
+  };
+  testNativeScreenshotFallback = {
+    expr = (run { preset = null; }).sessions.niri.providers.screenshot or null;
+    expected = "niri";
+  };
   testShellDefault = {
     expr = (run { }).errors;
     expected = [ ];

@@ -31,9 +31,6 @@ in
   inhibit = b [ "Mod" "Ctrl" ] "Escape" "niri.inhibit" // {
     allowInhibiting = false;
   };
-  screenshot = b [ ] "Print" "niri.screenshot";
-  screenshotWindow = b [ "Alt" ] "Print" "niri.screenshotWindow";
-  screenshotScreen = b [ "Ctrl" ] "Print" "niri.screenshotScreen";
 }
 // lib.mergeAttrsList (
   map (n: {

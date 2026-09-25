@@ -16,6 +16,12 @@ let
     niri = {
       niri = "noctalia";
     };
+    screenshot-native = {
+      niri = "test-native";
+    };
+    screenshot-disabled = {
+      niri = "test-disabled";
+    };
     off = { };
     hyprland-dms = {
       hyprland = "test-dms";
@@ -45,6 +51,14 @@ let
           profile = lib.mkForce (selected.${wm} or "unused");
         });
         my.desktop.profiles = {
+          test-native = {
+            preset = "noctalia";
+            providers.screenshot = "niri";
+          };
+          test-disabled = {
+            preset = "noctalia";
+            providers.screenshot = null;
+          };
           test-minimal.providers.launcher = "fuzzel";
           test-dms.preset = "dms";
           test-standalone.preset = "standalone";
@@ -76,6 +90,66 @@ let
   ];
 in
 assert lib.assertMsg (failed == [ ]) (lib.concatMapStringsSep "\n" (a: a.message) failed);
+assert
+  !(selected ? niri && selected.niri == "noctalia")
+  || (
+    hm.wayland.windowManager.niri.settings.binds.Print.spawn or [ ] == [
+      (lib.getExe hm.programs.noctalia.package)
+      "msg"
+      "screenshot-region"
+    ]
+    &&
+      hm.wayland.windowManager.niri.settings.binds."Ctrl+Print".spawn or [ ] == [
+        (lib.getExe hm.programs.noctalia.package)
+        "msg"
+        "screenshot-fullscreen"
+      ]
+    && !(hm.wayland.windowManager.niri.settings.binds ? "Alt+Print")
+  );
+assert
+  !(selected ? hyprland && selected.hyprland == "noctalia")
+  || (
+    sessions.hyprland.actions."screenshot.region" or [ ] == [
+      (lib.getExe hm.programs.noctalia.package)
+      "msg"
+      "screenshot-region"
+    ]
+    && lib.any (b: builtins.head b._args == "Print") sessions.hyprland.bindings
+  );
+assert
+  scenario != "niri-standalone"
+  || (
+    hm.wayland.windowManager.niri.settings.binds.Print.spawn or [ ] == [
+      "${host.pkgs.niri}/bin/niri"
+      "msg"
+      "action"
+      "screenshot"
+    ]
+  );
+assert
+  scenario != "screenshot-native"
+  || (
+    hm.wayland.windowManager.niri.settings.binds.Print.spawn or [ ] == [
+      "${host.pkgs.niri}/bin/niri"
+      "msg"
+      "action"
+      "screenshot"
+    ]
+    &&
+      hm.wayland.windowManager.niri.settings.binds."Alt+Print".spawn or [ ] == [
+        "${host.pkgs.niri}/bin/niri"
+        "msg"
+        "action"
+        "screenshot-window"
+      ]
+  );
+assert
+  scenario != "screenshot-disabled"
+  || lib.all (key: !(builtins.hasAttr key hm.wayland.windowManager.niri.settings.binds)) [
+    "Print"
+    "Alt+Print"
+    "Ctrl+Print"
+  ];
 assert builtins.attrNames sessions == builtins.attrNames selected;
 assert scenario != "off" || (hm.my.desktopRuntime.usedComponents == [ ] && services == { });
 assert

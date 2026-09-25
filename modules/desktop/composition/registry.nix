@@ -55,6 +55,10 @@ in
   hyprpolkitagent = component [ "authentication" ] // {
     exclusiveResources = [ "polkit" ];
   };
+  niri = component [ "screenshot" ] // {
+    supportedWms = [ "niri" ];
+    defaultForWms = [ "niri" ];
+  };
   grim = component [ "screenshot" ] // {
     supportedWms = [ "hyprland" ];
   };
@@ -76,5 +80,7 @@ in
     exclusiveResources = [ "notifications" ];
   };
   dms = shell;
-  noctalia = shell;
+  noctalia = shell // {
+    capabilities = shell.capabilities ++ [ "screenshot" ];
+  };
 }

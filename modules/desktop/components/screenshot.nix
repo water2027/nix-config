@@ -27,13 +27,20 @@ let
   };
 in
 {
-  config = lib.mkIf (builtins.elem "grim" config.my.desktopRuntime.usedComponents) {
-    home.packages = [
-      pkgs.wl-clipboard
-      screenshot
-    ];
-    my.desktopRuntime.components.grim = _: {
-      actions."screenshot.region" = [ (lib.getExe screenshot) ];
-    };
-  };
+  config = lib.mkMerge [
+    (lib.mkIf (builtins.elem "niri" config.my.desktopRuntime.usedComponents) {
+      my.desktopRuntime.components.niri = { sessionActions, ... }: {
+        actions = lib.filterAttrs (name: _: lib.hasPrefix "screenshot." name) sessionActions;
+      };
+    })
+    (lib.mkIf (builtins.elem "grim" config.my.desktopRuntime.usedComponents) {
+      home.packages = [
+        pkgs.wl-clipboard
+        screenshot
+      ];
+      my.desktopRuntime.components.grim = _: {
+        actions."screenshot.region" = [ (lib.getExe screenshot) ];
+      };
+    })
+  ];
 }

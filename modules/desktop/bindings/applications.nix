@@ -10,6 +10,16 @@ let
   repeated = key: action: media key action // { repeat = true; };
 in
 {
+  screenshot = {
+    key = "Print";
+    action = "screenshot.region";
+  };
+  screenshotWindow = app "Print" "screenshot.window" // {
+    modifiers = [ "Alt" ];
+  };
+  screenshotScreen = app "Print" "screenshot.fullscreen" // {
+    modifiers = [ "Ctrl" ];
+  };
   launcher = app "R" "launcher.toggle";
   clipboard = app "D" "clipboard.toggle";
   terminal = app "Q" "terminal.open";

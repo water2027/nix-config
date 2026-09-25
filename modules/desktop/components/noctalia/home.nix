@@ -23,6 +23,21 @@
       in
       {
         actions = {
+          "screenshot.region" = [
+            exe
+            "msg"
+            "screenshot-region"
+          ];
+          "screenshot.fullscreen" = [
+            exe
+            "msg"
+            "screenshot-fullscreen"
+          ];
+          "screenshot.annotate" = [
+            exe
+            "msg"
+            "screenshot-annotate"
+          ];
           "launcher.toggle" = panel "launcher";
           "clipboard.toggle" = panel "clipboard";
           "powerMenu.toggle" = panel "session";

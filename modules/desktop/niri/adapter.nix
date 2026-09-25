@@ -53,6 +53,9 @@ in
         a
       ])
       {
+        "screenshot.region" = "screenshot";
+        "screenshot.window" = "screenshot-window";
+        "screenshot.fullscreen" = "screenshot-screen";
         "session.logout" = "quit";
         "session.displayOff" = "power-off-monitors";
         "session.displayOn" = "power-on-monitors";

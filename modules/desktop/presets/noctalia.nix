@@ -1,5 +1,6 @@
 {
   providers = {
+    screenshot = "noctalia";
     launcher = "noctalia";
     clipboard = "noctalia";
     powerMenu = "noctalia";
