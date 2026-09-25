@@ -7,6 +7,12 @@
 }:
 
 let
+  inputMethodEnvironment = {
+    QT_IM_MODULE = "fcitx";
+    XMODIFIERS = "@im=fcitx";
+    SDL_IM_MODULE = "fcitx";
+    GLFW_IM_MODULE = "ibus";
+  };
   rimeDir = "${config.xdg.dataHome}/fcitx5/rime";
   essayZhHans = pkgs.runCommand "essay-zh-hans.txt" { } ''
     ${pkgs.gawk}/bin/awk -F '\t' 'BEGIN { OFS="\t" } /^#/ || /^$/ || /^---$/ || /^\.\.\.$/ { next } NF >= 3 && $3 ~ /^[0-9]+$/ { print $1, $3 }' \
@@ -353,10 +359,7 @@ in
         fi
   '';
 
-  home.sessionVariables = {
-    QT_IM_MODULE = "fcitx";
-    XMODIFIERS = "@im=fcitx";
-    SDL_IM_MODULE = "fcitx";
-    GLFW_IM_MODULE = "ibus";
-  };
+  home.sessionVariables = inputMethodEnvironment;
+  # Systemd-managed launchers must pass the same IM environment to applications.
+  systemd.user.sessionVariables = inputMethodEnvironment;
 }
