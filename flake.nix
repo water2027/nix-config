@@ -68,6 +68,7 @@
               "pnpm-10.34.0"
               # Koodo Reader
               "electron-41.10.6"
+              "electron-41.10.7"
             ];
           };
           overlays = [

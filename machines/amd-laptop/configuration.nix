@@ -17,6 +17,10 @@
       enable = true;
       profile = "noctalia";
     };
+    desktop.sessions.hyprland = {
+      enable = true;
+      profile = "noctalia";
+    };
     desktop.defaultSession = "hyprland";
     desktop.silentSDDM.enable = true;
     gaming.steam.enable = true;
