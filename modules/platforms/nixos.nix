@@ -13,6 +13,7 @@
     ../features
   ];
   networking.hostName = hostname;
+  networking.enableIPv6 = false;
   users.users.${username} = {
     isNormalUser = true;
     description = username;
