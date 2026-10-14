@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   lib,
   pkgs,
   ...
@@ -22,7 +23,7 @@ in
     })
     (lib.mkIf (used "thunar") {
       my.desktopRuntime.components.thunar = _: {
-        actions."fileManager.open" = [ (lib.getExe pkgs.thunar) ];
+        actions."fileManager.open" = [ (lib.getExe' osConfig.programs.thunar.finalPackage "thunar") ];
       };
     })
   ];
