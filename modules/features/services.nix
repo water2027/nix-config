@@ -44,6 +44,10 @@ in
           enable = true;
           cliPackage = pkgs.xray;
         };
+        systemd.services.v2raya.environment = {
+          V2RAYA_IPV6_SUPPORT = "off";
+          V2RAYA_ADDRESS = "127.0.0.1:2017";
+        };
       };
     })
     (feature {
