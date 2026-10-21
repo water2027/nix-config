@@ -21,6 +21,7 @@ in
     modifiers = [ "Ctrl" ];
   };
   launcher = app "R" "launcher.toggle";
+  tray = app "T" "launcher.tray";
   clipboard = app "D" "clipboard.toggle";
   terminal = app "Q" "terminal.open";
   fileManager = app "E" "fileManager.open";
