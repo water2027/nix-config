@@ -112,6 +112,18 @@ in
         }
       ];
     })
+    (feature {
+      name = "apps.yazi";
+      description = "the Yazi terminal file manager";
+      home = _: [
+        {
+          programs.yazi = {
+            enable = true;
+            shellWrapperName = "y";
+          };
+        }
+      ];
+    })
   ]
   ++
     map

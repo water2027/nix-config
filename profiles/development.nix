@@ -18,6 +18,7 @@
     };
     apps.git.enable = lib.mkDefault true;
     apps.kitty.enable = lib.mkDefault true;
+    apps.yazi.enable = lib.mkDefault true;
     editors.nixvim.enable = lib.mkDefault true;
     fonts.maple.enable = lib.mkDefault true;
   };
