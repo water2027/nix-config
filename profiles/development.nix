@@ -18,6 +18,7 @@
       direnv.enable = lib.mkDefault true;
     };
     apps.git.enable = lib.mkDefault true;
+    apps.gh.enable = lib.mkDefault true;
     apps.kitty.enable = lib.mkDefault true;
     apps.yazi.enable = lib.mkDefault true;
     editors.nixvim.enable = lib.mkDefault true;

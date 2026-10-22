@@ -142,6 +142,11 @@ in
       )
       [
         {
+          name = "gh";
+          description = "GitHub CLI";
+          packages = p: [ p.gh ];
+        }
+        {
           name = "koodoReader";
           description = "Koodo Reader";
           platforms = [ "linux" ];
