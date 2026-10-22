@@ -196,6 +196,12 @@ in
           platforms = [ "linux" ];
           packages = p: [ p.libreoffice-qt ];
         }
+        {
+          name = "chatgpt";
+          description = "ChatGPT desktop app";
+          platforms = [ "linux" ];
+          packages = p: [ p.chatgpt ];
+        }
       ]
   ++ map (
     agent:

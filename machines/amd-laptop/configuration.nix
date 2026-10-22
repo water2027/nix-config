@@ -45,6 +45,7 @@
       wemeet.enable = true;
       typst.enable = true;
       libreoffice.enable = true;
+      chatgpt.enable = true;
     };
   };
 
