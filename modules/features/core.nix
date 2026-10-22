@@ -46,6 +46,16 @@ in
       };
     })
     (feature {
+      name = "security.pki";
+      description = "blacklisted CA certificates";
+      shared = _: {
+        security.pki.caCertificateBlacklist = [
+          "Comodo AAA Services root"
+          "emSign ECC Root CA - G3"
+        ];
+      };
+    })
+    (feature {
       name = "development.nixLd";
       description = "running dynamically linked Linux binaries";
       platforms = [ "linux" ];

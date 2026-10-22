@@ -5,6 +5,7 @@
     system.tools.enable = lib.mkDefault true;
     home.tools.enable = lib.mkDefault true;
     home.manager.enable = lib.mkDefault true;
+    security.pki.enable = lib.mkDefault true;
     shell = {
       zsh.enable = lib.mkDefault true;
       fzf.enable = lib.mkDefault true;
