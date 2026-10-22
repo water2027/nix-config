@@ -1,5 +1,30 @@
 let
   feature = import ./feature.nix;
+
+  # Coding agents, all packaged by the llm-agents flake input. Adding one is a
+  # single entry here; platforms default to every platform the flake supports.
+  agents = [
+    {
+      name = "claudeCode";
+      description = "Claude Code";
+      package = "claude-code";
+    }
+    {
+      name = "codex";
+      description = "Codex";
+      package = "codex";
+    }
+    {
+      name = "dsh";
+      description = "DeepSeek Harness";
+      package = "dsh";
+    }
+    {
+      name = "pi";
+      description = "Pi coding agent";
+      package = "pi";
+    }
+  ];
 in
 {
   imports = [
@@ -78,24 +103,6 @@ in
       ];
     })
     (feature {
-      name = "apps.claudeCode";
-      description = "Claude Code";
-      home = { inputs, pkgs, ... }: [
-        {
-          home.packages = [ inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default ];
-        }
-      ];
-    })
-    (feature {
-      name = "apps.codex";
-      description = "Codex";
-      nixos = { pkgs, username, ... }: { home-manager.users.${username}.home.packages = [ pkgs.codex ]; };
-      darwin = { lib, ... }: {
-        my.darwin.homebrew.enable = lib.mkDefault true;
-        homebrew.casks = [ "codex" ];
-      };
-    })
-    (feature {
       name = "apps.tomat";
       description = "the Tomat timer";
       platforms = [ "linux" ];
@@ -158,11 +165,6 @@ in
           packages = p: [ p.translate-shell ];
         }
         {
-          name = "pi";
-          description = "Pi coding agent";
-          packages = p: [ p.pi-coding-agent ];
-        }
-        {
           name = "wechat";
           description = "WeChat";
           platforms = [ "linux" ];
@@ -194,5 +196,24 @@ in
           platforms = [ "linux" ];
           packages = p: [ p.libreoffice-qt ];
         }
+      ]
+  ++ map (
+    agent:
+    feature {
+      name = "apps.${agent.name}";
+      description = agent.description;
+      platforms =
+        agent.platforms or [
+          "linux"
+          "darwin"
+        ];
+      home = { inputs, pkgs, ... }: [
+        {
+          home.packages = [
+            inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.${agent.package}
+          ];
+        }
       ];
+    }
+  ) agents;
 }

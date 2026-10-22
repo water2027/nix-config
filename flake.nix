@@ -25,9 +25,11 @@
       url = "github:nix-community/nix-vscode-extensions";
     };
 
-    claude-code = {
-      url = "github:ryoppippi/nix-claude-code";
-      inputs.nixpkgs.follows = "nixpkgs";
+    # Packages every coding agent from one place, built daily and served from
+    # cache.numtide.com. Deliberately does not follow our nixpkgs: this flake is
+    # only tested against its own pin, and our pin is older than that one.
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
     };
 
     sops-nix = {

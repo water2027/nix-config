@@ -17,6 +17,7 @@
       translateShell.enable = lib.mkDefault true;
       claudeCode.enable = lib.mkDefault true;
       codex.enable = lib.mkDefault true;
+      dsh.enable = lib.mkDefault true;
       pi.enable = lib.mkDefault true;
       tomat.enable = lib.mkDefault true;
       media.enable = lib.mkDefault true;
