@@ -15,7 +15,7 @@
       firefox.enable = lib.mkDefault true;
       koodoReader.enable = lib.mkDefault true;
       translateShell.enable = lib.mkDefault true;
-      claudeCode.enable = lib.mkDefault true;
+      # claudeCode.enable = lib.mkDefault true;
       codex.enable = lib.mkDefault true;
       dsh.enable = lib.mkDefault true;
       pi.enable = lib.mkDefault true;
