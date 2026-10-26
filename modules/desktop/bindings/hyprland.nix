@@ -19,6 +19,10 @@ in
     mouse = true;
   };
   panel = b [ "Mod" ] "O" "panel.toggle";
+  # Scratchpad: SUPER+0 toggles the special workspace, SUPER+SHIFT+0 sends the
+  # focused window there without following it.
+  specialWorkspace = b [ "Mod" ] "0" "workspace.special";
+  moveToSpecialWorkspace = b [ "Mod" "Shift" ] "0" "workspace.move.special";
 }
 // lib.mergeAttrsList (
   map (n: {

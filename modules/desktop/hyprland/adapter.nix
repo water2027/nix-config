@@ -20,7 +20,12 @@ let
       "workspace.move.${toString n}" =
         ''hl.dsp.window.move({ workspace = "${toString n}", follow = false })'';
     }) (lib.range 1 5)
-  );
+  )
+  // {
+    "workspace.special" = ''hl.dsp.workspace.toggle_special("magic")'';
+    "workspace.move.special" =
+      ''hl.dsp.window.move({ workspace = "special:magic", follow = false })'';
+  };
 in
 {
   inherit nativeActions;
