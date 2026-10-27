@@ -117,6 +117,15 @@
         };
     in
     {
+      homeConfigurations."water@generic-linux" = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = mkPkgs "x86_64-linux";
+        extraSpecialArgs = {
+          inherit inputs;
+          username = "water";
+        };
+        modules = [ ./machines/generic-linux/home.nix ];
+      };
+
       nixosConfigurations = {
         "amd-laptop" = mkHost {
           hostname = "amd-laptop";

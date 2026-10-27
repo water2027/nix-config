@@ -1,13 +1,20 @@
-{ ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
-  xdg.configFile."proxychains/proxychains.conf".text = ''
-    strict_chain
-    proxy_dns
-    tcp_read_time_out 15000
-    tcp_connect_time_out 8000
+  config = lib.mkIf (config.my.apps.proxychains.enable && pkgs.stdenv.hostPlatform.isLinux) {
+    xdg.configFile."proxychains/proxychains.conf".text = ''
+      strict_chain
+      proxy_dns
+      tcp_read_time_out 15000
+      tcp_connect_time_out 8000
 
-    [ProxyList]
-    http 127.0.0.1 20171
-  '';
+      [ProxyList]
+      http 127.0.0.1 20171
+    '';
+  };
 }

@@ -133,15 +133,5 @@ in
       };
       home = _: [ ../home/fonts.nix ];
     })
-    (feature {
-      name = "apps.media";
-      description = "mpv and FFmpeg";
-      shared = { pkgs, ... }: {
-        environment.systemPackages = [
-          pkgs.mpv
-          pkgs.ffmpeg
-        ];
-      };
-    })
   ];
 }

@@ -68,39 +68,41 @@ let
 in
 
 {
-  programs.kitty = {
-    font = {
-      name = "Maple Mono NF CN";
-      # size = 12;
-    };
-
-    settings = {
-      background_opacity = "0.8";
-      allow_remote_control = "yes";
-      auto_reload_config = "-1";
-    }
-    // lib.optionalAttrs isDarwin {
-      macos_option_as_alt = "both";
-    };
-
-    keybindings =
-      lib.optionalAttrs (!isDarwin) {
-        "ctrl+shift+v" =
-          "launch --type=background --allow-remote-control --keep-focus ${clip2path}/bin/clip2path";
-      }
-      // {
-        "ctrl+shift+enter" = "launch --cwd=current";
-        "alt+shift+[" = "previous_tab";
-        "alt+shift+]" = "next_tab";
+  config = lib.mkIf config.my.apps.kitty.enable {
+    programs.kitty = {
+      font = {
+        name = "Maple Mono NF CN";
+        # size = 12;
       };
-  };
 
-  home.shellAliases = {
-    cpd = "kitten clipboard";
-    icat = "kitten icat";
-  };
+      settings = {
+        background_opacity = "0.8";
+        allow_remote_control = "yes";
+        auto_reload_config = "-1";
+      }
+      // lib.optionalAttrs isDarwin {
+        macos_option_as_alt = "both";
+      };
 
-  home.packages = lib.optionals (!isDarwin) [
-    clip2path
-  ];
+      keybindings =
+        lib.optionalAttrs (!isDarwin) {
+          "ctrl+shift+v" =
+            "launch --type=background --allow-remote-control --keep-focus ${clip2path}/bin/clip2path";
+        }
+        // {
+          "ctrl+shift+enter" = "launch --cwd=current";
+          "alt+shift+[" = "previous_tab";
+          "alt+shift+]" = "next_tab";
+        };
+    };
+
+    home.shellAliases = {
+      cpd = "kitten clipboard";
+      icat = "kitten icat";
+    };
+
+    home.packages = lib.optionals (!isDarwin) [
+      clip2path
+    ];
+  };
 }

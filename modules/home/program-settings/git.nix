@@ -16,7 +16,7 @@ with lib;
     };
   };
 
-  config = {
+  config = mkIf config.my.apps.git.enable {
     programs.git = {
       settings = {
         user = {
