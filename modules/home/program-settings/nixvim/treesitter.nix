@@ -22,6 +22,7 @@
         markdown
         markdown_inline
         nix
+        proto
         python
         regex
         rust

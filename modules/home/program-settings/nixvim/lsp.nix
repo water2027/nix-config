@@ -15,6 +15,7 @@
         '';
         servers = {
           nixd = fallbackLsp;
+          buf_ls = fallbackLsp;
           clangd = fallbackLsp // {
             cmd = [
               "clangd"

@@ -51,7 +51,8 @@ in
       shared = _: {
         security.pki.caCertificateBlacklist = [
           "Comodo AAA Services root"
-          "emSign ECC Root CA - G3"
+          # emSign ECC Root CA - G3 was removed from NSS >= 3.131.1; listing a
+          # cert that no longer exists makes buildcatrust fail (exit 3).
         ];
       };
     })

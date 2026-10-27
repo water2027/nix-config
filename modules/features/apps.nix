@@ -160,6 +160,11 @@ in
           packages = p: [ p.koodo-reader ];
         }
         {
+          name = "obsidian";
+          description = "note software";
+          packages = p: [ p.obsidian ];
+        }
+        {
           name = "translateShell";
           description = "translate-shell";
           packages = p: [ p.translate-shell ];
