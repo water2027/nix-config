@@ -26,6 +26,7 @@
         python
         regex
         rust
+        scss
         toml
         typst
         tsx

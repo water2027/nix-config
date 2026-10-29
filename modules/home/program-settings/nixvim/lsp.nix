@@ -76,7 +76,8 @@
       hover-nvim
     ];
 
-    extraConfigLua = builtins.readFile ./lua/hover.lua;
+    extraConfigLua =
+      builtins.readFile ./lua/lsp-diagnostics.lua + "\n" + builtins.readFile ./lua/hover.lua;
 
     keymaps = [
       {
