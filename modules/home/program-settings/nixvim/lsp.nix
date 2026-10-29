@@ -7,6 +7,63 @@
           enable = true;
           packageFallback = true;
         };
+        # Gate startup on framework-specific evidence; package.json/.git alone
+        # would start both servers in unrelated web projects.
+        frameworkRoot = configNames: dependencies: {
+          __raw = ''
+            function(bufnr, on_dir)
+              local config_names = vim.json.decode([=[${builtins.toJSON configNames}]=])
+              local dependencies = vim.json.decode([=[${builtins.toJSON dependencies}]=])
+              local filename = vim.api.nvim_buf_get_name(bufnr)
+              if filename == "" then return end
+              local dir = vim.fs.dirname(filename)
+              while dir do
+                for _, name in ipairs(config_names) do
+                  if vim.uv.fs_stat(vim.fs.joinpath(dir, name)) then
+                    on_dir(dir)
+                    return
+                  end
+                end
+                local package_path = vim.fs.joinpath(dir, "package.json")
+                if vim.fn.filereadable(package_path) == 1 then
+                  local ok, package = pcall(function()
+                    return vim.json.decode(table.concat(vim.fn.readfile(package_path), "\n"))
+                  end)
+                  if ok and type(package) == "table" then
+                    for _, section in ipairs({ "dependencies", "devDependencies", "peerDependencies" }) do
+                      local declared = package[section]
+                      if type(declared) == "table" then
+                        for _, dependency in ipairs(dependencies) do
+                          if declared[dependency] then
+                            on_dir(dir)
+                            return
+                          end
+                        end
+                      end
+                    end
+                  end
+                end
+                if vim.uv.fs_stat(vim.fs.joinpath(dir, ".git")) then return end
+                local parent = vim.fs.dirname(dir)
+                if parent == dir then return end
+                dir = parent
+              end
+            end
+          '';
+        };
+        configFiles =
+          names:
+          builtins.concatMap (
+            name:
+            map (extension: "${name}.${extension}") [
+              "js"
+              "ts"
+              "mjs"
+              "mts"
+              "cjs"
+              "cts"
+            ]
+          ) names;
       in
       {
         enable = true;
@@ -60,6 +117,36 @@
           };
           html = fallbackLsp;
           cssls = fallbackLsp;
+          tailwindcss = fallbackLsp // {
+            extraOptions = {
+              workspace_required = true;
+              root_dir = frameworkRoot (configFiles [ "tailwind.config" ]) [ "tailwindcss" ];
+            };
+          };
+          unocss = fallbackLsp // {
+            package = pkgs.callPackage ./packages/unocss-language-server { };
+            cmd = [
+              "unocss-language-server"
+              "--stdio"
+            ];
+            extraOptions = {
+              workspace_required = true;
+              root_dir =
+                frameworkRoot
+                  (configFiles [
+                    "uno.config"
+                    "unocss.config"
+                  ])
+                  [
+                    "unocss"
+                    "@unocss/nuxt"
+                    "@unocss/vite"
+                    "@unocss/postcss"
+                    "@unocss/webpack"
+                    "@unocss/astro"
+                  ];
+            };
+          };
           jsonls = fallbackLsp // {
             settings = {
               json = {
