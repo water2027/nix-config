@@ -32,6 +32,7 @@
       snapper.enable = true;
     };
     network.v2raya.enable = true;
+    network.throne.enable = true;
     network.zerotier.enable = true;
     network.wireguardTools.enable = true;
     nix.proxy.enable = true;

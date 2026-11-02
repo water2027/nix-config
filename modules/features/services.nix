@@ -51,6 +51,17 @@ in
       };
     })
     (feature {
+      name = "network.throne";
+      description = "Throne with TUN support";
+      platforms = [ "linux" ];
+      nixos = _: {
+        programs.throne = {
+          enable = true;
+          tunMode.enable = true;
+        };
+      };
+    })
+    (feature {
       name = "network.zerotier";
       description = "ZeroTier (networks are selected by the device)";
       platforms = [ "linux" ];
@@ -66,14 +77,89 @@ in
       name = "nix.proxy";
       description = "a proxy for the Nix daemon";
       platforms = [ "linux" ];
-      nixos = { config, lib, ... }: {
-        systemd.services.nix-daemon.environment = {
-          http_proxy = lib.mkDefault config.my.nix.proxy.url;
-          https_proxy = lib.mkDefault config.my.nix.proxy.url;
-          HTTP_PROXY = lib.mkDefault config.my.nix.proxy.url;
-          HTTPS_PROXY = lib.mkDefault config.my.nix.proxy.url;
+      nixos =
+        {
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
+        {
+          # Mutable overrides take precedence over the declarative defaults below.
+          # Editing this file only requires a daemon restart, not a system rebuild.
+          systemd.services.nix-daemon.serviceConfig.EnvironmentFile = [
+            "-/var/lib/nix-daemon-proxy.env"
+          ];
+          systemd.services.nix-daemon.environment = {
+            http_proxy = lib.mkDefault config.my.nix.proxy.url;
+            https_proxy = lib.mkDefault config.my.nix.proxy.url;
+            HTTP_PROXY = lib.mkDefault config.my.nix.proxy.url;
+            HTTPS_PROXY = lib.mkDefault config.my.nix.proxy.url;
+          };
+          environment.systemPackages = [
+            (pkgs.writeShellApplication {
+              name = "nix-proxy";
+              runtimeInputs = [
+                pkgs.coreutils
+                pkgs.systemd
+              ];
+              text = ''
+                proxy_file=/var/lib/nix-daemon-proxy.env
+                usage() {
+                  echo "Usage: sudo nix-proxy {set URL|off|reset|status}"
+                }
+                action="''${1:-}"
+                case "$action" in
+                  set) [[ $# == 2 ]] || { usage >&2; exit 1; } ;;
+                  off|reset|status) [[ $# == 1 ]] || { usage >&2; exit 1; } ;;
+                  -h|--help) usage; exit 0 ;;
+                  *) usage >&2; exit 1 ;;
+                esac
+                if [[ $EUID != 0 ]]; then
+                  echo "Run this command with sudo." >&2
+                  exit 1
+                fi
+                case "$action" in
+                  set|off)
+                    url="''${2:-}"
+                    if [[ "$action" == set ]]; then
+                      case "$url" in
+                        http://?*|https://?*|socks5://?*|socks5h://?*) ;;
+                        *) echo "Expected an HTTP, HTTPS, SOCKS5 or SOCKS5H proxy URL." >&2; exit 1 ;;
+                      esac
+                      case "$url" in
+                        *[[:space:]]*|*\"*|*\'*|*\\*)
+                          echo "URL must not contain whitespace, quotes or backslashes; percent-encode them." >&2
+                          exit 1
+                          ;;
+                      esac
+                    fi
+                    umask 077
+                    temporary=$(mktemp /var/lib/.nix-daemon-proxy.XXXXXX)
+                    trap 'rm -f "$temporary"' EXIT
+                    for variable in http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; do
+                      printf '%s=%s\n' "$variable" "$url"
+                    done > "$temporary"
+                    printf 'all_proxy=\nALL_PROXY=\n' >> "$temporary"
+                    mv -f "$temporary" "$proxy_file"
+                    ;;
+                  reset) rm -f "$proxy_file" ;;
+                  status)
+                    if [[ -f "$proxy_file" ]]; then
+                      echo "Override file: $proxy_file (takes effect on daemon restart)."
+                    else
+                      echo "Using the proxy defaults from the NixOS configuration."
+                    fi
+                    systemctl is-active nix-daemon.service
+                    exit 0
+                    ;;
+                esac
+                systemctl restart nix-daemon.service
+                echo "Nix daemon proxy updated ($action)."
+              '';
+            })
+          ];
         };
-      };
     })
     (feature {
       name = "hardware.bluetooth";
