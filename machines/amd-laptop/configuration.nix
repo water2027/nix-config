@@ -31,7 +31,7 @@
       swap.enable = true;
       snapper.enable = true;
     };
-    network.v2raya.enable = true;
+    network.v2raya.enable = false;
     network.throne.enable = true;
     network.zerotier.enable = true;
     network.wireguardTools.enable = true;
@@ -40,6 +40,7 @@
     secrets.sops.enable = true;
     secrets.sshIdentity.enable = true;
     apps = {
+      prismlauncher.enable = true;
       obs.enable = true;
       wechat.enable = true;
       feishu.enable = true;

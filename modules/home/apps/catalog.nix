@@ -160,6 +160,12 @@ in
         packages = p: [ p.gh ];
       }
       {
+        name = "prismlauncher";
+        description = "Prism Launcher for Minecraft";
+        platforms = [ "linux" ];
+        packages = p: [ p.prismlauncher ];
+      }
+      {
         name = "koodoReader";
         description = "Koodo Reader";
         platforms = [ "linux" ];
