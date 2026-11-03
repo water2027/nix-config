@@ -197,7 +197,7 @@ in
         name = "wemeet";
         description = "Tencent Meeting";
         platforms = [ "linux" ];
-        packages = p: [ p.wemeet ];
+        packages = p: [ (p.callPackage ./wemeet { }) ];
       }
       {
         name = "typst";

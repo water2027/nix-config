@@ -1,0 +1,17 @@
+--- a/payload.cpp
++++ b/payload.cpp
+@@ -259,11 +259,14 @@
+   std::thread pipewire_thread = std::thread(
+     [](){
+       auto& interface_singleton = InterfaceSingleton::getSingleton();
++      auto* loop = pw_main_loop_get_loop(interface_singleton.pipewire_handle.load()->pw_mainloop);
++      pw_loop_enter(loop);
+       while (interface_singleton.interface_handle.load()->pw_stop_flag.load() == false) {
+         auto* pipewire_handle = interface_singleton.pipewire_handle.load();
+         pw_loop_iterate(pw_main_loop_get_loop(pipewire_handle->pw_mainloop), 0);
+         std::this_thread::sleep_for(std::chrono::milliseconds(PW_MIN_CALLTIME_MS));
+       }
++      pw_loop_leave(loop);
+       fprintf(stderr, "%s", green_text("[payload] pw stop signal received. pw stopped. \n").c_str());
+     }
+   );
