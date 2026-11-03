@@ -16,6 +16,7 @@
     plugins = {
       web-devicons.enable = true;
       nui.enable = true;
+      markview.enable = true;
 
       dashboard = {
         enable = true;
