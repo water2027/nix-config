@@ -32,7 +32,7 @@
         embark-consult
         envrc
         flymake-eslint
-        less-css-mode
+        # less-css-mode
         magit
         marginalia
         markdown-mode

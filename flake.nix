@@ -65,6 +65,9 @@
           inherit system;
           config = {
             allowUnfree = true;
+            # Home Manager still generates a GTK2 input-method cache.
+            # Remove this exception once its input-method module drops GTK2.
+            problems.handlers."gtk+".broken = "warn";
             permittedInsecurePackages = [
               # Required by vue-language-server's build-time pnpm pin.
               "pnpm-10.34.0"
