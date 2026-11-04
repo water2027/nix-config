@@ -1,6 +1,9 @@
 { username, ... }:
 {
-  imports = [ ../../modules/home/apps ];
+  imports = [
+    ../../modules/home/apps
+    ../../modules/home/editors.nix
+  ];
 
   home = {
     inherit username;
@@ -10,6 +13,8 @@
 
   targets.genericLinux.enable = true;
   programs.home-manager.enable = true;
+
+  my.editors.nixvim.enable = true;
 
   my.apps = {
     gh.enable = true;

@@ -25,7 +25,6 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs username; };
-    sharedModules = [ inputs.nixvim.homeModules.nixvim ];
     users.${username} = {
       home.username = username;
       home.homeDirectory = lib.mkDefault "/Users/${username}";

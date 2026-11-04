@@ -20,8 +20,8 @@ in
       name = "editors.nixvim";
       description = "Neovim configured through Nixvim";
       home = _: [
-        ../home/program-settings/nixvim.nix
-        { programs.nixvim.enable = true; }
+        ../home/editors.nix
+        { my.editors.nixvim.enable = true; }
       ];
     })
     (feature {

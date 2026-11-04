@@ -1,16 +1,19 @@
 {
+  config,
   inputs,
   pkgs,
   lib,
   ...
 }:
 {
-  home.packages = lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) (
-    with pkgs;
-    [
-      nixfmt
-    ]
-  );
+  home.packages =
+    lib.optionals (config.programs.nixvim.enable && !pkgs.stdenv.hostPlatform.isDarwin)
+      (
+        with pkgs;
+        [
+          nixfmt
+        ]
+      );
 
   programs.nixvim = {
     nixpkgs.source = inputs.nixpkgs.outPath;
