@@ -172,6 +172,15 @@ in
         packages = p: [ p.blueman ];
       }
       {
+        name = "wine";
+        description = "Wine with Winetricks";
+        platforms = [ "linux" ];
+        packages = p: [
+          p.wineWow64Packages.stable
+          p.winetricks
+        ];
+      }
+      {
         name = "prismlauncher";
         description = "Prism Launcher for Minecraft";
         platforms = [ "linux" ];
