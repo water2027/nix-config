@@ -120,7 +120,7 @@
         };
     in
     {
-      homeConfigurations."water@generic-linux" = inputs.home-manager.lib.homeManagerConfiguration {
+      homeConfigurations."generic-linux" = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = mkPkgs "x86_64-linux";
         extraSpecialArgs = {
           inherit inputs;
