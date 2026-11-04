@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   programs.nixvim = {
     plugins.lsp =
@@ -71,7 +71,20 @@
           capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
         '';
         servers = {
-          nixd = fallbackLsp;
+          nixd = fallbackLsp // {
+            settings =
+              let
+                # Use the editable checkout, rather than a copy in /nix/store.
+                flake = ''(builtins.getFlake "${config.home.homeDirectory}/nix-config")'';
+              in
+              {
+                nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
+                options = {
+                  nixos.expr = ''${flake}.nixosConfigurations."amd-laptop".options'';
+                  home_manager.expr = ''${flake}.homeConfigurations."generic-linux".options'';
+                };
+              };
+          };
           buf_ls = fallbackLsp;
           clangd = fallbackLsp // {
             cmd = [
