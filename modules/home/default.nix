@@ -5,6 +5,23 @@ in
   imports = [
     ./apps
     ./editors.nix
+    ./desktop.nix
+    ./identity.nix
+    (feature {
+      name = "home.baseTools";
+      description = "base CLI tools, archives and secret-editing utilities";
+      settings = { pkgs, lib, ... }: {
+        home.packages =
+          (import ../system/packages.nix { inherit pkgs; }).environment.systemPackages
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.unrar ];
+      };
+    })
+    (feature {
+      name = "network.wireguardTools";
+      description = "WireGuard command-line tools (host manages interfaces)";
+      linuxOnly = true;
+      settings = { pkgs, ... }: { home.packages = [ pkgs.wireguard-tools ]; };
+    })
     (feature {
       name = "editors.emacs";
       description = "Emacs and its personal configuration";

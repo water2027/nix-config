@@ -1,5 +1,10 @@
-{ lib, pkgs }:
+{
+  lib,
+  pkgs,
+  commands ? { },
+}:
 let
+  hyprctl = commands.hyprctl or "${pkgs.hyprland}/bin/hyprctl";
   nativeActions = {
     "window.close" = "hl.dsp.window.close()";
     "window.left" = ''hl.dsp.focus({ direction = "l" })'';
@@ -23,8 +28,7 @@ let
   )
   // {
     "workspace.special" = ''hl.dsp.workspace.toggle_special("magic")'';
-    "workspace.move.special" =
-      ''hl.dsp.window.move({ workspace = "special:magic", follow = false })'';
+    "workspace.move.special" = ''hl.dsp.window.move({ workspace = "special:magic", follow = false })'';
   };
 in
 {
@@ -34,20 +38,28 @@ in
   anchorKind = "target";
   sessionActions = {
     # Preserve the existing workaround for the interactive exit dispatcher.
-    "session.logout" = [
-      "${pkgs.procps}/bin/pkill"
-      "-TERM"
-      "-f"
-      "${pkgs.hyprland}/bin/Hyprland"
-    ];
+    "session.logout" =
+      if commands ? hyprctl then
+        [
+          "${pkgs.procps}/bin/pkill"
+          "-x"
+          "Hyprland"
+        ]
+      else
+        [
+          "${pkgs.procps}/bin/pkill"
+          "-TERM"
+          "-f"
+          "${pkgs.hyprland}/bin/Hyprland"
+        ];
     "session.displayOff" = [
-      "${pkgs.hyprland}/bin/hyprctl"
+      hyprctl
       "dispatch"
       "dpms"
       "off"
     ];
     "session.displayOn" = [
-      "${pkgs.hyprland}/bin/hyprctl"
+      hyprctl
       "dispatch"
       "dpms"
       "on"

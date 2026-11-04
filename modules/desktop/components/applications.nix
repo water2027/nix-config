@@ -23,7 +23,11 @@ in
     })
     (lib.mkIf (used "thunar") {
       my.desktopRuntime.components.thunar = _: {
-        actions."fileManager.open" = [ (lib.getExe' osConfig.programs.thunar.finalPackage "thunar") ];
+        actions."fileManager.open" = [
+          (lib.getExe' (
+            if osConfig != null then osConfig.programs.thunar.finalPackage else config.my.desktop.thunar.package
+          ) "thunar")
+        ];
       };
     })
   ];

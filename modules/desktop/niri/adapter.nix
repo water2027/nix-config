@@ -1,4 +1,8 @@
-{ lib, pkgs }:
+{
+  lib,
+  pkgs,
+  commands ? { },
+}:
 let
   action = name: { ${name} = { }; };
   nativeActions =
@@ -47,7 +51,7 @@ in
   sessionActions =
     lib.mapAttrs
       (_: a: [
-        "${pkgs.niri}/bin/niri"
+        (commands.niri or "${pkgs.niri}/bin/niri")
         "msg"
         "action"
         a

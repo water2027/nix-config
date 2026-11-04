@@ -36,6 +36,8 @@ let
               "codex"
               "tomat"
               "yazi"
+              "virtManager"
+              "blueman"
             ]
             (_: {
               enable = true;
@@ -87,6 +89,8 @@ in
     assert hasPackage pkgs.google-chrome;
     assert hasPackage pkgs.mpv;
     assert hasPackage pkgs.ffmpeg;
+    assert hasPackage pkgs.virt-manager;
+    assert hasPackage pkgs.blueman;
     assert hasPackage flake.inputs.llm-agents.packages.x86_64-linux.codex;
     assert lib.all (a: a.assertion) enabled.assertions;
     true;
@@ -102,5 +106,5 @@ in
     assert !(builtins.tryEval (mkDarwin true).config.home.username).success;
     true;
 
-  standaloneEntry = flake.homeConfigurations."water@generic-linux".activationPackage.drvPath;
+  standaloneEntry = flake.homeConfigurations."generic-linux".activationPackage.drvPath;
 }

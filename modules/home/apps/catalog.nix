@@ -160,6 +160,18 @@ in
         packages = p: [ p.gh ];
       }
       {
+        name = "virtManager";
+        description = "virt-manager client (host provides libvirt)";
+        platforms = [ "linux" ];
+        packages = p: [ p.virt-manager ];
+      }
+      {
+        name = "blueman";
+        description = "Blueman client (host provides Bluetooth services)";
+        platforms = [ "linux" ];
+        packages = p: [ p.blueman ];
+      }
+      {
         name = "prismlauncher";
         description = "Prism Launcher for Minecraft";
         platforms = [ "linux" ];

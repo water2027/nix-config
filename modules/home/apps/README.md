@@ -27,14 +27,14 @@
 
 ## 在普通 Linux 上使用
 
-示例入口为 `homeConfigurations."water@generic-linux"`。先安装 Nix 并启用 `nix-command flakes`，然后：
+示例入口为 `homeConfigurations.generic-linux`。先安装 Nix 并启用 `nix-command flakes`，然后：
 
 1. 在 `flake.nix` 的该入口设置用户名和架构（例如 `aarch64-linux`）。
 2. 在 `machines/generic-linux/home.nix` 选择应用；如主目录不是 `/home/<用户名>`，同步修改路径。
 3. 在仓库根目录执行：
 
 ```sh
-nix build '.#homeConfigurations."water@generic-linux".activationPackage'
+nix build '.#homeConfigurations.generic-linux.activationPackage'
 ./result/activate
 . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
 ```
@@ -42,7 +42,7 @@ nix build '.#homeConfigurations."water@generic-linux".activationPackage'
 后续使用：
 
 ```sh
-home-manager switch --flake '.#water@generic-linux'
+home-manager switch --flake '.#generic-linux'
 ```
 
 如果没有通过 Home Manager 管理 shell，需要在 shell 启动配置中加载上述 `hm-session-vars.sh`。此入口默认启用 gh、Yazi、Nixvim 和 Home Manager CLI，可直接增加其他应用开关。

@@ -2,7 +2,7 @@
 { flake }:
 let
   inherit (flake.inputs.nixpkgs) lib;
-  pkgs = flake.homeConfigurations."water@generic-linux".pkgs;
+  pkgs = flake.homeConfigurations."generic-linux".pkgs;
   mkHome =
     extra:
     flake.inputs.home-manager.lib.homeManagerConfiguration {
@@ -38,6 +38,7 @@ let
       };
       home = {
         tools.enable = true;
+        baseTools.enable = true;
         manager.enable = true;
         xdg.enable = true;
       };
@@ -48,6 +49,13 @@ let
         theme.enable = true;
         cursor.enable = true;
         xfce.enable = true;
+        thunar.enable = true;
+      };
+      network.wireguardTools.enable = true;
+      secrets.sshIdentity = {
+        enable = true;
+        source = "/run/user/1000/secrets/ssh_key";
+        publicKey = "ssh-ed25519 test";
       };
     };
   };
@@ -67,6 +75,9 @@ in
     assert !(disabled.home.activation ? deployRimeIce);
     assert !(disabled.home.shellAliases ? ls);
     assert !(disabled.xdg.configFile ? "xfce4/xfconf/xfce-perchannel-xml/xsettings.xml");
+    assert disabled.my.desktopRuntime.sessions == { };
+    assert !disabled.my.desktop.thunar.enable;
+    assert !(disabled.home.file ? ".ssh/id_ed25519");
     true;
 
   standaloneSettings =
@@ -89,6 +100,12 @@ in
     assert cfg.home.activation ? deployRimeIce;
     assert cfg.gtk.enable && cfg.home.pointerCursor.enable;
     assert cfg.xdg.configFile ? "xfce4/xfconf/xfce-perchannel-xml/xsettings.xml";
+    assert hasPackage cfg.my.desktop.thunar.package;
+    assert hasPackage pkgs.wireguard-tools;
+    assert hasPackage pkgs.sops && hasPackage pkgs.unzip;
+    assert cfg.xdg.mimeApps.defaultApplications."inode/directory" == [ "thunar.desktop" ];
+    assert cfg.home.file.".ssh/id_ed25519.pub".text == "ssh-ed25519 test";
+    assert cfg.home.file ? ".ssh/id_ed25519";
     assert lib.all (a: a.assertion) cfg.assertions;
     true;
 
@@ -96,6 +113,33 @@ in
     assert shellOnly.programs.zsh.enable;
     assert !(shellOnly.programs.zsh.shellAliases ? e);
     assert !(lib.hasInfix "fnm env" shellOnly.programs.zsh.initContent);
+    true;
+
+  invalidStandaloneSelectionsRejected =
+    assert
+      !(builtins.tryEval
+        (mkHome {
+          my.secrets.sshIdentity.enable = true;
+        }).config.home.username
+      ).success;
+    assert
+      !(builtins.tryEval
+        (mkHome {
+          my.secrets.sshIdentity = {
+            enable = true;
+            source = "relative/key";
+          };
+        }).config.home.username
+      ).success;
+    assert
+      !(builtins.tryEval
+        (mkHome {
+          my.desktop.sessions.unknown = {
+            enable = true;
+            profile = "missing";
+          };
+        }).config.home.username
+      ).success;
     true;
 
   systemShellStillWorks =

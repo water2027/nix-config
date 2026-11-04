@@ -1,9 +1,13 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  ...
+}:
 {
   config = lib.mkIf (config.my.desktopRuntime.sessions ? niri) {
     wayland.windowManager.niri = {
       enable = true;
-      # NixOS owns the session units and portals; HM validates the KDL at build time.
+      # Compositor session units and portals belong to the host.
       systemd.enable = false;
       portalPackage = null;
       settings = {

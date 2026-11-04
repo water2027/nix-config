@@ -6,7 +6,7 @@
   ...
 }:
 let
-  cfg = osConfig.my.desktop;
+  cfg = if osConfig != null then osConfig.my.desktop else config.my.desktop;
   wms = import ./wms.nix;
   registry = import ./registry.nix;
   resolved = (import ./resolve.nix { inherit lib; }) {
@@ -17,7 +17,13 @@ let
   valid =
     resolved.errors == [ ]
     && lib.all (wm: builtins.hasAttr wm wms) (builtins.attrNames resolved.sessions);
-  adapters = lib.mapAttrs (_: d: import d.adapter { inherit lib pkgs; }) wms;
+  adapters = lib.mapAttrs (
+    _: d:
+    import d.adapter {
+      inherit lib pkgs;
+      commands = if osConfig == null then config.my.desktop.hostCommands else { };
+    }
+  ) wms;
   normalize = import ./bindings.nix { inherit lib; };
   mkServices = import ./services.nix { inherit lib; };
   runtime = lib.mapAttrs (
@@ -96,13 +102,21 @@ in
           sessions = runtime;
           usedComponents = if valid then resolved.usedComponents else [ ];
         };
-        assertions = map (message: {
-          assertion = false;
-          inherit message;
-        }) (resolved.errors ++ lib.concatMap (r: r.errors) (builtins.attrValues runtime));
+        assertions =
+          lib.mapAttrsToList (wm: _: {
+            assertion = pkgs.stdenv.hostPlatform.isLinux && builtins.hasAttr wm wms;
+            message = "Unsupported desktop session ${wm} on ${pkgs.stdenv.hostPlatform.system}";
+          }) resolved.sessions
+          ++ map (message: {
+            assertion = false;
+            inherit message;
+          }) (resolved.errors ++ lib.concatMap (r: r.errors) (builtins.attrValues runtime));
         systemd.user.services = lib.mergeAttrsList (map (r: r.services) (builtins.attrValues runtime));
       }
     ]
-    ++ lib.mapAttrsToList (session: result: adapters.${session}.applyBindings result.bindings) runtime
+    ++ lib.mapAttrsToList (
+      session: _:
+      lib.mkIf (runtime ? ${session}) (adapters.${session}.applyBindings runtime.${session}.bindings)
+    ) wms
   );
 }

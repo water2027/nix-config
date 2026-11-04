@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  osConfig,
   ...
 }:
 let
@@ -10,7 +11,12 @@ let
     name: config.my.desktopRuntime.sessions.${name}.actions ? "panel.waybar"
   ) (builtins.attrNames config.my.desktopRuntime.sessions);
   workspaces = {
-    hyprland = import ./hyprland.nix { inherit pkgs; };
+    hyprland = import ./hyprland.nix (
+      {
+        inherit pkgs;
+      }
+      // lib.optionalAttrs (osConfig == null) { inherit (config.my.desktop.hostCommands) hyprctl; }
+    );
     niri = import ./niri.nix;
   };
 in
@@ -19,6 +25,8 @@ in
     programs.waybar = {
       enable = true;
       systemd.enable = false;
+      # The shared renderer merges named bars; HM's default is an empty list.
+      settings = lib.mkDefault { };
     };
     # Preserve bare `waybar` for the first configured panel session. Other
     # sessions use their explicit panel.waybar command/configuration.
