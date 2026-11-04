@@ -1,8 +1,7 @@
 {
   pkgs,
   lib,
-  username,
-  osConfig,
+  osConfig ? { },
   ...
 }:
 
@@ -27,8 +26,10 @@
 
     cls = "clear";
   }
-  // lib.optionalAttrs (pkgs.stdenv.hostPlatform.isLinux && osConfig.my.secrets.sops.enable) {
-    sops = "SOPS_AGE_KEY=$(sudo ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key) sops";
-  };
+  //
+    lib.optionalAttrs (pkgs.stdenv.hostPlatform.isLinux && (osConfig.my.secrets.sops.enable or false))
+      {
+        sops = "SOPS_AGE_KEY=$(sudo ssh-to-age -private-key -i /etc/ssh/ssh_host_ed25519_key) sops";
+      };
 
 }

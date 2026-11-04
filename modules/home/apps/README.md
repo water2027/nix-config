@@ -45,7 +45,9 @@ nix build '.#homeConfigurations."water@generic-linux".activationPackage'
 home-manager switch --flake '.#water@generic-linux'
 ```
 
-如果没有通过 Home Manager 管理 shell，需要在 shell 启动配置中加载上述 `hm-session-vars.sh`。此入口默认只启用 gh 和 Yazi，可直接增加其他应用开关。
+如果没有通过 Home Manager 管理 shell，需要在 shell 启动配置中加载上述 `hm-session-vars.sh`。此入口默认启用 gh、Yazi、Nixvim 和 Home Manager CLI，可直接增加其他应用开关。
+
+完整用户层入口为 `modules/home/default.nix`，还提供编辑器、Shell、开发工具、字体、主题和输入法等开关，见 [用户配置说明](../README.md)。
 
 Git 和 Proxychains 的现有个人设置包含本地代理地址；在另一台机器启用前按实际环境调整。`home.stateVersion` 表示兼容基线，不需要随软件更新而修改。
 

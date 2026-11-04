@@ -1,4 +1,4 @@
-{ osConfig, lib, ... }:
+{ config, lib, ... }:
 
 {
   programs.fzf = {
@@ -29,11 +29,11 @@
     syntaxHighlighting.enable = true;
     defaultKeymap = "emacs";
     shellAliases = {
-      e = lib.mkIf osConfig.my.editors.emacs.enable ''emacsclient -nw -a ""'';
+      e = lib.mkIf config.programs.emacs.enable ''emacsclient -nw -a ""'';
     };
 
     initContent =
-      lib.optionalString osConfig.my.development.node.enable ''
+      lib.optionalString (config.home.sessionVariables ? FNM_DIR) ''
         eval "$(fnm env --use-on-cd --shell zsh)"
       ''
       + ''
