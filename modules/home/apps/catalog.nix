@@ -187,6 +187,12 @@ in
         packages = p: [ p.prismlauncher ];
       }
       {
+        name = "nomacs";
+        description = "nomacs image viewer with RAW support";
+        platforms = [ "linux" ];
+        packages = p: [ p.nomacs ];
+      }
+      {
         name = "koodoReader";
         description = "Koodo Reader";
         platforms = [ "linux" ];
