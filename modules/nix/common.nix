@@ -13,8 +13,7 @@
     substituters = [
       # Prebuilt coding agents from the llm-agents flake.
       "https://cache.numtide.com"
-      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-      "https://mirrors.ustc.edu.cn/nix-channels/store"
+      "https://mirrors.cernet.edu.cn/nix-channels/store"
       "https://mic92.cachix.org"
       "https://cache.nixos.org/"
       "https://cachix.cachix.org"
