@@ -13,6 +13,7 @@
     fd
     bat
     eza
+    tealdeer
     lazygit
   ];
 
