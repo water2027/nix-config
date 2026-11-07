@@ -90,7 +90,10 @@
   networking.firewall = {
     checkReversePath = false;
     interfaces.ap0 = {
-      allowedUDPPorts = [ 53 67 ];
+      allowedUDPPorts = [
+        53
+        67
+      ];
       allowedTCPPorts = [ 53 ];
     };
     # Throne redirects hotspot TCP traffic to a dynamically allocated local port.
@@ -99,7 +102,6 @@
       iptables -w -A nixos-fw -i ap0 -p tcp -m conntrack --ctstate DNAT -j nixos-fw-accept
     '';
   };
-  networking.hosts."10.144.203.80" = [ "pi.local" ];
   services.zerotierone.joinNetworks = lib.mkIf config.my.network.zerotier.enable [
     "db64858fedb13696"
   ];
