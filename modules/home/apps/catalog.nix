@@ -193,6 +193,12 @@ in
         packages = p: [ p.nomacs ];
       }
       {
+        name = "zLibrary";
+        description = "Z-Library desktop client";
+        platforms = [ "linux" ];
+        packages = p: [ p.z-library-desktop ];
+      }
+      {
         name = "koodoReader";
         description = "Koodo Reader";
         platforms = [ "linux" ];

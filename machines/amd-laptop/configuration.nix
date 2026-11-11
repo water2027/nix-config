@@ -40,6 +40,7 @@
     secrets.sops.enable = true;
     secrets.sshIdentity.enable = true;
     apps = {
+      zLibrary.enable = true;
       nomacs.enable = true;
       wine.enable = true;
       prismlauncher.enable = true;
