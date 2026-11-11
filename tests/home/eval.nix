@@ -85,6 +85,8 @@ in
     assert cfg.home.file ? ".emacs.d/init.el";
     assert cfg.programs.vscode.profiles ? frontend;
     assert cfg.programs.zsh.enable && cfg.programs.fzf.enable;
+    assert cfg.programs.zsh.package == null;
+    assert !(hasPackage pkgs.zsh);
     assert cfg.programs.starship.enable && cfg.programs.zoxide.enable;
     assert cfg.programs.direnv.enable && cfg.programs.direnv.nix-direnv.enable;
     assert lib.hasInfix "fnm env" cfg.programs.zsh.initContent;
@@ -144,8 +146,14 @@ in
 
   systemShellStillWorks =
     let
-      systemHome = flake.nixosConfigurations.amd-laptop.config.home-manager.users.water;
+      system = flake.nixosConfigurations.amd-laptop.config;
+      systemHome = system.home-manager.users.water;
+      darwin = flake.darwinConfigurations.macbook.config;
     in
+    assert system.programs.zsh.enable;
+    assert systemHome.programs.zsh.package != null;
+    assert darwin.programs.zsh.enable;
+    assert darwin.home-manager.users.water.programs.zsh.package != null;
     assert lib.hasInfix "fnm env" systemHome.programs.zsh.initContent;
     assert systemHome.programs.zsh.shellAliases ? e;
     true;

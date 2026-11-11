@@ -20,6 +20,7 @@
   };
 
   my.shell = {
+    # Manage configuration and plugins; install Zsh through the host distribution.
     zsh.enable = false;
     fzf.enable = false;
     starship.enable = false;

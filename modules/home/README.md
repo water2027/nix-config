@@ -35,7 +35,7 @@ home-manager switch -b hm-backup --flake '.#generic-linux'
 | `editors.nixvim` | Nixvim 和现有 Neovim 配置 |
 | `editors.emacs` | Emacs、插件、Lisp 配置与辅助工具 |
 | `editors.vscode` | VS Code、扩展和多个 profile |
-| `shell.zsh` | Zsh、补全、语法高亮、代理函数 |
+| `shell.zsh` | 宿主 Zsh 的配置、补全、语法高亮、代理函数 |
 | `shell.fzf` / `shell.starship` / `shell.zoxide` | Shell 工具及集成 |
 | `development.node` | fnm、pnpm 与路径设置 |
 | `development.python` / `development.nil` | Python / nil |
@@ -69,8 +69,10 @@ my.development.direnv.enable = true;
 my.fonts.maple.enable = true;
 ```
 
-Zsh 根据实际启用的 Emacs 和 Node 配置添加联动。安装 Zsh 不会修改宿主账户的
-默认 shell。独立入口不部署系统 SOPS 私钥，也不会生成依赖该私钥的 SOPS 别名。
+普通 Linux 的 Zsh 本体由宿主发行版安装；`my.shell.zsh.enable` 仅通过 Home Manager
+管理配置和插件，不会修改宿主账户的默认 shell。NixOS/nix-darwin 仍由 Nix 安装 Zsh。
+Zsh 根据实际启用的 Emacs 和 Node 配置添加联动。
+独立入口不部署系统 SOPS 私钥，也不会生成依赖该私钥的 SOPS 别名。
 
 输入法环境需要由宿主图形会话加载；若发行版已运行输入法，应避免重复启动。
 `desktop.xfce` 只提供用户配置，XFCE 会话由宿主发行版安装。

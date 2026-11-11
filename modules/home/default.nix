@@ -46,7 +46,13 @@ in
       name = "shell.zsh";
       description = "Zsh with personal configuration";
       modules = [ ../shell/zsh.nix ];
-      settings = _: { programs.zsh.enable = true; };
+      settings = { pkgs, lib, ... }: {
+        programs.zsh = {
+          enable = true;
+          # Standalone Linux uses the host distribution's shell.
+          package = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (lib.mkDefault null);
+        };
+      };
     })
     (feature {
       name = "shell.fzf";
