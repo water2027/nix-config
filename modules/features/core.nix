@@ -38,11 +38,11 @@ in
     })
     (feature {
       name = "system.locale";
-      description = "Chinese locale and Shanghai timezone";
+      description = "US English locale and Shanghai timezone";
       platforms = [ "linux" ];
       nixos = { lib, ... }: {
         time.timeZone = lib.mkDefault "Asia/Shanghai";
-        i18n.defaultLocale = lib.mkDefault "zh_CN.UTF-8";
+        i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
       };
     })
     (feature {
