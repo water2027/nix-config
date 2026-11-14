@@ -1,15 +1,10 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  trayPicker = pkgs.writeShellApplication {
-    name = "noctalia-tray-picker";
-    runtimeInputs = [
-      config.programs.noctalia.package
-      pkgs.coreutils
-      pkgs.gnugrep
-      pkgs.systemd
-    ];
-    text = builtins.readFile ./tray-picker.sh;
-  };
 in
 {
   config = lib.mkIf (builtins.elem "noctalia" config.my.desktopRuntime.usedComponents) {
@@ -51,7 +46,6 @@ in
             "screenshot-annotate"
           ];
           "launcher.toggle" = panel "launcher";
-          "launcher.tray" = [ (lib.getExe trayPicker) ];
           "clipboard.toggle" = panel "clipboard";
           "powerMenu.toggle" = panel "session";
           lock = [
