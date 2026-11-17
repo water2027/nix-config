@@ -94,6 +94,38 @@ in
     ];
   }
   {
+    name = "nomacs";
+    description = "nomacs as the default image viewer with RAW support";
+    platforms = [ "linux" ];
+    home = { pkgs, lib, ... }: [
+      {
+        home.packages = [ pkgs.nomacs ];
+        xdg.mimeApps = {
+          enable = true;
+          defaultApplications = lib.genAttrs [
+            "image/avif"
+            "image/bmp"
+            "image/gif"
+            "image/heic"
+            "image/heif"
+            "image/jpeg"
+            "image/jxl"
+            "image/png"
+            "image/tiff"
+            "image/webp"
+            "image/x-eps"
+            "image/x-ico"
+            "image/x-portable-bitmap"
+            "image/x-portable-graymap"
+            "image/x-portable-pixmap"
+            "image/x-xbitmap"
+            "image/x-xpixmap"
+          ] (_: lib.mkDefault "org.nomacs.ImageLounge.desktop");
+        };
+      }
+    ];
+  }
+  {
     name = "tomat";
     description = "the Tomat timer";
     platforms = [ "linux" ];
@@ -185,12 +217,6 @@ in
         description = "Prism Launcher for Minecraft";
         platforms = [ "linux" ];
         packages = p: [ p.prismlauncher ];
-      }
-      {
-        name = "nomacs";
-        description = "nomacs image viewer with RAW support";
-        platforms = [ "linux" ];
-        packages = p: [ p.nomacs ];
       }
       {
         name = "zLibrary";
