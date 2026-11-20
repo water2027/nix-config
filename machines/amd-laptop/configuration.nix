@@ -92,7 +92,14 @@
   fileSystems."/home".options = [ "compress=zstd" ];
 
   networking.firewall = {
+    enable = true;
     checkReversePath = false;
+    allowedTCPPorts = [
+      3000
+    ];
+    allowedUDPPorts = [
+
+    ];
     interfaces.ap0 = {
       allowedUDPPorts = [
         53
