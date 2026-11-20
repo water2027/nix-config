@@ -30,6 +30,45 @@ in
       };
     })
     (feature {
+      name = "network.samba";
+      description = "Samba with user-managed shares and network discovery";
+      platforms = [ "linux" ];
+      nixos =
+        {
+          config,
+          lib,
+          pkgs,
+          username,
+          ...
+        }:
+        {
+          services.samba = {
+            enable = true;
+            openFirewall = true;
+            winbindd.enable = false;
+            usershares = {
+              enable = true;
+              group = "sambashare";
+            };
+            settings.global = {
+              "workgroup" = "WORKGROUP";
+              "server role" = "standalone server";
+              "map to guest" = "Never";
+              "usershare allow guests" = false;
+              "usershare owner only" = true;
+            };
+          };
+          services.samba-wsdd = {
+            enable = true;
+            openFirewall = true;
+          };
+          users.users.${username}.extraGroups = [ config.services.samba.usershares.group ];
+          programs.thunar.plugins = lib.mkIf config.my.desktop.thunar.enable [
+            pkgs.thunar-shares-plugin
+          ];
+        };
+    })
+    (feature {
       name = "network.openssh";
       description = "the OpenSSH server";
       platforms = [ "linux" ];

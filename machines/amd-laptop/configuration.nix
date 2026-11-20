@@ -39,6 +39,7 @@
     network.throne.enable = true;
     network.zerotier.enable = true;
     network.wireguardTools.enable = true;
+    network.samba.enable = true;
     nix.proxy.enable = true;
     nix.proxy.url = "http://127.0.0.1:20172";
     secrets.sops.enable = true;
