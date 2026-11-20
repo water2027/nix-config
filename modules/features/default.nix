@@ -8,5 +8,6 @@
     ./services.nix
     ./storage.nix
     ./darwin.nix
+    ./gaming.nix
   ];
 }

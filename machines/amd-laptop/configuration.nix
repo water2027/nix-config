@@ -23,7 +23,11 @@
     };
     desktop.defaultSession = "hyprland";
     desktop.silentSDDM.enable = true;
-    gaming.steam.enable = true;
+    gaming = {
+      steam.enable = true;
+      lutris.enable = true;
+      prism-launcher.enable = true;
+    };
     virtualisation.docker.enable = true;
     virtualisation.libvirt.enable = true;
     storage = {
@@ -43,7 +47,6 @@
       zLibrary.enable = true;
       nomacs.enable = true;
       wine.enable = true;
-      prismlauncher.enable = true;
       obs.enable = true;
       wechat.enable = true;
       feishu.enable = true;

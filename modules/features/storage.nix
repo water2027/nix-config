@@ -40,18 +40,5 @@ in
         };
       };
     })
-    (feature {
-      name = "gaming.steam";
-      description = "Steam with Proton GE";
-      platforms = [ "linux" ];
-      nixos = { pkgs, ... }: {
-        programs.steam = {
-          enable = true;
-          remotePlay.openFirewall = true;
-          dedicatedServer.openFirewall = true;
-          extraCompatPackages = [ pkgs.proton-ge-bin ];
-        };
-      };
-    })
   ];
 }

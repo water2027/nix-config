@@ -213,12 +213,6 @@ in
         ];
       }
       {
-        name = "prismlauncher";
-        description = "Prism Launcher for Minecraft";
-        platforms = [ "linux" ];
-        packages = p: [ p.prismlauncher ];
-      }
-      {
         name = "zLibrary";
         description = "Z-Library desktop client";
         platforms = [ "linux" ];
